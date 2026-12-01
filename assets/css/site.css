@@ -2167,8 +2167,7 @@ model-viewer.embed__frame { --poster-color: transparent; background: var(--bg-el
   display: inline-block;
   width: 0.75em; height: 0.75em;
   border-radius: 50%;
-  background: #e9a820;
-  box-shadow: inset 0 0 0 1.5px #a8720a;
+  background: #e9a820 url("../img/cubois/coin.png") center / contain no-repeat;
   vertical-align: -0.05em;
 }
 .shop__group { display: grid; gap: 0.45rem; }

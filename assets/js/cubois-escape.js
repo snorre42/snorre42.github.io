@@ -1029,6 +1029,11 @@
     return y;
   }
 
+  /* the coin's face: pixel art (assets/img/cubois/coin.png), mapped onto the
+     spinning disc; the flat disc stands in until the image has loaded */
+  var COIN_IMG = new Image(), coinReady = false;
+  COIN_IMG.onload = function () { coinReady = true; };
+  COIN_IMG.src = (document.body.getAttribute("data-base") || "") + "assets/img/cubois/coin.png";
   function drawCoin(c) {
     var a = spin + c.p[0] * 1.7 + c.p[2] * 0.9, ca = Math.cos(a), sa = Math.sin(a);
     var r = COIN_R * (c.taken ? 1 + c.t * 1.8 : 1), y = c.p[1] + (c.taken ? c.t * 0.5 : Math.sin(spin * 1.3 + c.p[0]) * 0.05);
@@ -1049,7 +1054,17 @@
     }
     var toEye = norm(sub(EYE, c.p));
     var edge = Math.abs(sa * toEye[0] - ca * toEye[2]);      /* how face-on the disc is */
-    poly(pts, col.coin, col.coinEdge, 1 + edge * 1.5);
+    if (coinReady) {
+      /* the disc's two axes on screen: across (turning with the spin) and up */
+      var C = project([c.p[0], y, c.p[2]]);
+      var U = project([c.p[0] + r * ca, y, c.p[2] + r * sa]), V = project([c.p[0], y + r, c.p[2]]);
+      var ux = U[0] - C[0], uy = U[1] - C[1], vx = V[0] - C[0], vy = V[1] - C[1];
+      if (ux * vy - uy * vx > 0) { ux = -ux; uy = -uy; }     /* the back shows the "1" the right way round */
+      /* a sliver of rim behind the face, so a coin seen edge-on is not a hairline */
+      poly(pts, col.coinEdge, col.coinEdge, 1 + edge * 1.5);
+      ctx.transform(ux, uy, -vx, -vy, C[0], C[1]);
+      ctx.drawImage(COIN_IMG, -1, -1, 2, 2);
+    } else poly(pts, col.coin, col.coinEdge, 1 + edge * 1.5);
     ctx.restore();
   }
 
