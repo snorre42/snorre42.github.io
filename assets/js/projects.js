@@ -698,7 +698,7 @@ window.PROJECTS = [
     ],
 
     demo: {
-      url: "https://snorre42.github.io/Audio_Visualizer/",
+      url: "https://swlportfolio.com/Audio_Visualizer/",
       top: true,
       poster: "assets/img/projects/audio-visualizer/poster-demo.webp",
       note: "Plays audio. Your browser may ask for microphone access if you use live input."
@@ -848,7 +848,7 @@ window.PROJECTS = [
     teamSize: "1 (solo)",
     length: "TODO",
     engine: "None: vanilla JavaScript + Canvas 2D",
-    tools: ["JavaScript", "Canvas 2D"],
+    tools: ["JavaScript", "Canvas 2D", "FL Studio"],
 
     hero: {
       type: "image",
@@ -897,6 +897,13 @@ window.PROJECTS = [
           "the shop sells colours, finishes, outlines, faces and a few gameplay extras, and the " +
           "wallet, purchases and level number persist between visits. Clear level ten and Cuboi " +
           "escapes: a night sky, fireworks, and a dance."
+        ]
+      },
+      {
+        heading: "Audio",
+        body: [
+          "I recorded all the voiceovers myself. Cuboi speaks with a perfect Sandnes accent, " +
+          "as you can probably tell, haha. The music is my own too, made in FL Studio."
         ]
       }
     ],
