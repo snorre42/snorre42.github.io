@@ -2208,6 +2208,7 @@ model-viewer.embed__frame { --poster-color: transparent; background: var(--bg-el
 .shop__swatch--metal { background: linear-gradient(135deg, #f2f3f6 0%, #8b909c 45%, #d7dae1 60%, #5f6470 100%); }
 .shop__swatch--neon { background: transparent; border: 1.5px solid var(--accent); box-shadow: 0 0 6px var(--accent), inset 0 0 4px var(--accent); }
 .shop__swatch--rainbow { background: conic-gradient(#f24d4d, #f99926, #f2d933, #40cc73, #408cfa, #a659f2, #f24d4d); border-color: transparent; }
+.shop__swatch--crystal { background: conic-gradient(from 45deg at 50% 50%, #e9f7ff, #9fd4f2, #f7fcff, #b9c8f5, #e9f7ff, #8cc8ea, #f7fcff, #c4d2f7, #e9f7ff); border-color: #bfe3f7; box-shadow: 0 0 5px rgba(150, 210, 245, 0.8); }
 .shop__swatch--sparkle { background: radial-gradient(circle at 30% 30%, #fff 0 12%, transparent 13%), radial-gradient(circle at 70% 65%, #e9a820 0 14%, transparent 15%), radial-gradient(circle at 45% 75%, #fff 0 8%, transparent 9%), var(--bg-elev); }
 .shop__swatch--hat { background: linear-gradient(to bottom right, transparent 49%, #e63a52 50%) left/50% 100% no-repeat, linear-gradient(to bottom left, transparent 49%, #e63a52 50%) right/50% 100% no-repeat; border-color: transparent; }
 .shop__swatch--boots { background: linear-gradient(180deg, transparent 0 40%, var(--text-mid) 40% 55%, transparent 55% 70%, var(--text-mid) 70% 85%, transparent 85%); border-color: transparent; }
@@ -2657,6 +2658,14 @@ body[data-track="engineering"] [data-track-only]:not([data-track-only="engineeri
 .sim__btn--mute .sim__snd-off, .sim__btn--mute[aria-pressed="true"] .sim__snd-on { display: none; }
 .sim__btn--mute[aria-pressed="true"] .sim__snd-off { display: inline; }
 .sim__btn--shop { font-weight: 600; color: var(--accent); border-color: var(--accent-line); }
+/* the finale's Play again: centred near the bottom, just above the button row */
+.sim__screen .cs-again, .cs-again {
+  position: absolute; left: 50%; bottom: 3.4rem; z-index: 1; transform: translateX(-50%);   /* under the splash card */
+  min-height: 44px; padding: 0.5rem 1.2rem; font-size: 0.95rem; font-weight: 600;
+  background: var(--accent); color: var(--accent-ink); border-color: var(--accent);
+}
+.sim__screen .cs-again:hover { border-color: var(--accent); filter: brightness(1.08); }
+.cs-again[hidden] { display: none; }
 .sim.is-shop .sim__btn--shop { background: var(--accent); color: var(--accent-ink); }
 /* shop: a panel that slides in from the right, inside the screen */
 .sim__screen .shop {

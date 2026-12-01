@@ -208,7 +208,8 @@
     { id: "metal",    name: "Metallic",  cost: 40 },
     { id: "wire",     name: "Wireframe", cost: 20 },
     { id: "neon",     name: "Neon",      cost: 30 },
-    { id: "rainbow",  name: "Rainbow",   cost: 50 }
+    { id: "rainbow",  name: "Rainbow",   cost: 50 },
+    { id: "crystal",  name: "Crystal",   cost: 200 }
   ];
   var OUTLINES = [
     { id: "orange",  name: "Orange", cost: 0, hex: null },            /* Blender's */
@@ -219,18 +220,20 @@
   ];
   var FACES = [
     { id: "smile",   name: "Smile",  cost: 0, glyph: ":)" },
-    { id: "happy",   name: "Happy",  cost: 3, glyph: "^‿^" },
-    { id: "sleepy",  name: "Sleepy", cost: 3, glyph: "-_-" },
-    { id: "cool",    name: "Cool",   cost: 6, glyph: "B)" },
-    { id: "cat",     name: "Cat",    cost: 6, glyph: "=^.^=" },
-    { id: "blank",   name: "Blank",  cost: 2, glyph: "" }
+    { id: "happy",   name: "Happy",  cost: 9, glyph: "^‿^" },
+    { id: "sleepy",  name: "Sleepy", cost: 9, glyph: "-_-" },
+    { id: "cool",    name: "Cool",   cost: 18, glyph: "B)" },
+    { id: "cat",     name: "Cat",    cost: 18, glyph: "=^.^=" },
+    { id: "smug",    name: "Smug",   cost: 50, glyph: "¬‿¬" },
+    { id: "tiny",    name: "Tiny",   cost: 35, glyph: "·ᴗ·" },
+    { id: "blank",   name: "Blank",  cost: 6, glyph: "" }
   ];
   var EXTRAS = [
-    { id: "trail",    name: "Trail",        cost: 10 },
-    { id: "sparkle",  name: "Sparkles",     cost: 12 },
-    { id: "hat",      name: "Party hat",    cost: 8 },
-    { id: "boots",    name: "Spring boots", cost: 20, note: "higher jumps" },
-    { id: "sling2",   name: "Second sling", cost: 25, note: "two air slings" }
+    { id: "trail",    name: "Trail",        cost: 15 },
+    { id: "sparkle",  name: "Sparkles",     cost: 18 },
+    { id: "hat",      name: "Party hat",    cost: 12 },
+    { id: "boots",    name: "Spring boots", cost: 30, note: "higher jumps" },
+    { id: "sling2",   name: "Second sling", cost: 38, note: "two air slings" }
   ];
   var RAINBOW = [[0.95,0.30,0.30],[0.98,0.60,0.15],[0.95,0.85,0.20],[0.25,0.80,0.45],[0.25,0.55,0.98],[0.65,0.35,0.95]];
 
@@ -380,7 +383,7 @@
       fetch(dir + n + ".mp3")
         .then(function (r) { return r.arrayBuffer(); })
         .then(function (b) { return new Promise(function (ok, no) { ac.decodeAudioData(b, ok, no); }); })
-        .then(function (d) { bufs[n] = d; if (n === "level-1") flush(); })
+        .then(function (d) { bufs[n] = d; if (n === greetClip) flush(); })
         .catch(function () {});
     }
     /* The context is made and the clips decoded as the page loads, so the
@@ -393,13 +396,15 @@
       if (ac.state === "suspended") { var r = ac.resume(); if (r && r.then) r.then(flush, function () {}); }
       else flush();
     }
-    /* Level 1's greeting waits for sound to be allowed: if the browser still
-       blocks it when the level starts, it plays on the player's first press. */
-    var greetWait = false;
+    /* The voice line of the level the page opens on (level 1's hello, or the
+       line of a saved level 3, 5, 6 or 10) waits for sound to be allowed: if
+       the browser still blocks it, it plays on the player's first press. */
+    var greetWait = false, greetClip = null;
+    function lineOf(n) { return n === 1 || n === 3 || n === 5 || n === 6 || n === 10 ? "level-" + n : null; }
     function flush() {
-      if (!greetWait || !ac || !bufs["level-1"] || ac.state !== "running") return;
+      if (!greetWait || !ac || !greetClip || !bufs[greetClip] || ac.state !== "running") return;
       greetWait = false;
-      play(["level-1"], 1, 0.7, true);
+      play([greetClip], 1, 0.7, true);
     }
     /* Voice lines run through an analyser so Cuboi can mouth them: talk()
        is the clip's loudness right now, 0..1, smoothed for the face. */
@@ -444,6 +449,14 @@
        off screen or the tab is hidden, follows the mute button, and dips
        under Cuboi's voice lines so he can be heard. */
     var music = null, musicOn = false, inView = true, MUSIC_VOL = 0.20;
+    /* the finale's party: the same track 50% louder and 20% faster (pitch rises with it) */
+    var partying = false;
+    function musicVol() { return partying ? MUSIC_VOL * 1.5 : MUSIC_VOL; }
+    function musicRate() {
+      if (!music) return;
+      music.preservesPitch = music.mozPreservesPitch = music.webkitPreservesPitch = false;
+      music.playbackRate = partying ? 1.2 : 1;
+    }
     function musicSync() {
       if (!music) return;
       var should = musicOn && !muted && inView && !document.hidden;
@@ -455,27 +468,28 @@
       musicOn = true;
       if (!music) {
         try { music = new Audio(dir + "music.mp3"); } catch (e) { return; }
-        music.loop = true; music.preload = "auto"; music.volume = MUSIC_VOL;
+        music.loop = true; music.preload = "auto"; music.volume = musicVol(); musicRate();
         setInterval(function () {
           if (!music || music.paused) return;
-          var target = talking ? MUSIC_VOL * 0.4 : MUSIC_VOL;
+          var target = talking ? musicVol() * 0.4 : musicVol();
           music.volume = Math.max(0, Math.min(1, music.volume + (target - music.volume) * 0.35));
         }, 60);
       }
       musicSync();
     }
     return { wake: wake, talk: talk, startMusic: startMusic,
+             party: function (on) { partying = !!on; musicRate(); },
              inView: function (v) { inView = v; musicSync(); }, mouthNow: function () { return mouth; }, muted: function () { return muted; }, setMuted: setMuted, hop: function () { play(["jump-5", "jump-6"]); },
              air: function () { play(["jump-1", "jump-2", "jump-3", "jump-4"]); },
              sling: function () { play(["sling-1", "sling-2", "sling-3"]); },
              nag: function () { play(["samla"], 1, 0.7, true); },
              slow: function () { play(["slow"], 1, 0.7, true); },
-             /* a voice line as some levels begin (not when a saved level is resumed on load) */
-             level: function (n) { if (n === 3 || n === 5 || n === 6 || n === 10) play(["level-" + n], 1, 0.7, true); },
+             /* a voice line as some levels begin */
+             level: function (n) { if (n !== 1 && lineOf(n)) play([lineOf(n)], 1, 0.7, true); },
              /* the intro jingle with the splash card: browsers block sound until
                 the visitor has interacted with the page, so if the context cannot
                 start within a moment it is skipped rather than played late */
-             greet: function () { if (muted) return; greetWait = true; flush(); },
+             greet: function (n) { greetClip = lineOf(n || 1); if (muted || !greetClip) return; greetWait = true; flush(); },
              cancelGreet: function () { greetWait = false; },
              intro: function () {
                if (muted || !ac) return;
@@ -510,17 +524,31 @@
     boxes = STATIC.slice(); coins = []; left = 0;
     p = [0, HALF, 0]; q = [1, 0, 0, 0];
     if (!save.finale) { save.finale = true; save.escapes++; }
+    sfx.party(true);
     persist(); start();
+  }
+  /* the finale's way out: a button, so a stray click in the party does not end it */
+  var againBtn = null;
+  function showAgain(on) {
+    if (on && !againBtn) {
+      againBtn = document.createElement("button");
+      againBtn.type = "button"; againBtn.className = "sim__btn cs-again";
+      againBtn.textContent = "Play again";
+      againBtn.addEventListener("click", function () { newRun(); update(draw()); });
+      canvas.parentNode.appendChild(againBtn);
+    }
+    if (againBtn) againBtn.hidden = !on;
   }
   function newRun() {
     finale = false; save.finale = false; save.runShots = 0;
+    sfx.party(false); showAgain(false);
     loadLevel(1);
-    sfx.greet();
+    sfx.greet(1);
   }
 
   function loadLevel(n) {
     var lv = n === 1 ? LEVEL_ONE : genLevel(n);
-    if (n !== 1 && sfx) sfx.cancelGreet();
+    if (sfx) sfx.cancelGreet();   /* a level change drops a line still waiting for sound */
     boxes = STATIC.concat(lv.blocks);
     coins = lv.coins.map(function (c) { return { p: c, taken: false, t: 0 }; });
     if (lv.gem) coins.push({ p: lv.gem, taken: false, t: 0, gem: true });
@@ -736,6 +764,7 @@
   /* A box: front faces only (convex, so they never overlap each other), an
      optional selection outline on the silhouette edges. */
   function drawBox(wv, base, outline, finish) {
+    if (finish === "crystal") return drawCrystal(wv, base, outline);
     var pts = wv.map(project), facing = [], wire = finish === "wire", neon = finish === "neon";
     CUBE_FACES.forEach(function (f, fi) {
       var n = norm(cross(sub(wv[f[3]], wv[f[0]]), sub(wv[f[1]], wv[f[0]])));
@@ -761,11 +790,105 @@
     return facing;
   }
 
+  /* Crystal: a cut gem you can see into. The back faces show faintly through
+     the front ones; each front face is split into four facets from its centre
+     that catch the light differently; a glint sweeps the faces in turn; the
+     edges glow ice-white. */
+  function drawCrystal(wv, base, outline) {
+    var pts = wv.map(project), facing = [], normals = [];
+    var tint = [0.55 + base[0] * 0.45, 0.62 + base[1] * 0.38, 0.72 + base[2] * 0.28];
+    var t = performance.now() / 1000;
+    var rgba = function (c, a) { return "rgba(" + Math.round(Math.min(1, c[0]) * 255) + "," + Math.round(Math.min(1, c[1]) * 255) + "," + Math.round(Math.min(1, c[2]) * 255) + "," + a + ")"; };
+    CUBE_FACES.forEach(function (f, fi) {
+      var n = norm(cross(sub(wv[f[3]], wv[f[0]]), sub(wv[f[1]], wv[f[0]])));
+      normals[fi] = n;
+      facing[fi] = dot(n, sub(EYE, wv[f[0]])) > 0;
+    });
+    ctx.save();
+    /* the far side, seen through the near one */
+    CUBE_FACES.forEach(function (f, fi) {
+      if (facing[fi]) return;
+      poly(f.map(function (i) { return pts[i]; }), rgba(tint, 0.16), rgba([1, 1, 1], 0.22), 0.8);
+    });
+    CUBE_FACES.forEach(function (f, fi) {
+      if (!facing[fi]) return;
+      var n = normals[fi], d = Math.max(0, dot(n, LIGHT));
+      var mid = [0, 0, 0];
+      f.forEach(function (i) { mid = add(mid, mul(wv[i], 0.25)); });
+      var pm = project(mid);
+      var hv = norm(add(LIGHT, norm(sub(EYE, mid))));
+      var spec = Math.pow(Math.max(0, dot(n, hv)), 20);
+      /* four facets: each tilts its normal toward its own edge */
+      for (var k = 0; k < 4; k++) {
+        var a = wv[f[k]], b = wv[f[(k + 1) % 4]];
+        var edgeMid = mul(add(a, b), 0.5);
+        var tilt = norm(add(n, mul(norm(sub(edgeMid, mid)), 0.55)));
+        var dk = Math.max(0, dot(tilt, LIGHT));
+        var lit = 0.35 + 0.5 * dk + 0.6 * Math.pow(Math.max(0, dot(tilt, hv)), 16);
+        var col = [tint[0] * lit, tint[1] * lit, tint[2] * lit];
+        poly([pm, pts[f[k]], pts[f[(k + 1) % 4]]], rgba(col, 0.42 + 0.18 * dk), rgba([1, 1, 1], 0.28), 0.7);
+      }
+      /* the glint: a soft sweep that visits the faces one after another */
+      var sweep = Math.pow(Math.max(0, Math.sin(t * 1.6 + fi * 1.1)), 12);
+      var shine = Math.min(0.7, sweep * 0.55 + spec * 0.5);
+      if (shine > 0.02) poly(f.map(function (i) { return pts[i]; }), rgba([1, 1, 1], shine.toFixed(3)), null);
+    });
+    /* bright edges with a cold glow */
+    ctx.shadowColor = "rgba(190, 235, 255, 0.9)"; ctx.shadowBlur = 10;
+    ctx.beginPath();
+    CUBE_EDGES.forEach(function (e) { ctx.moveTo(pts[e[0]][0], pts[e[0]][1]); ctx.lineTo(pts[e[1]][0], pts[e[1]][1]); });
+    ctx.strokeStyle = "rgba(245, 252, 255, 0.85)"; ctx.lineWidth = 1.3; ctx.lineJoin = "round"; ctx.stroke();
+    ctx.restore();
+    if (outline) {
+      silhouette(pts, facing);
+      ctx.strokeStyle = outline; ctx.lineWidth = 1.6; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke();
+    }
+    return facing;
+  }
+
   /* --- the face, on the cube's local +z side ------------------------------
      Drawn in the face's own 2D coordinates (u right, v up, both in [-1, 1])
      and mapped through the cube's orientation, so it tumbles with the body.
      Eyes widen with speed and blink now and then at rest. */
   function facePoint(u, v, at) { return project(add(at, rotate(q, [u * HALF * 0.78, v * HALF * 0.78, HALF + 0.004]))); }
+  /* faces drawn from pixel art: a square grid laid across the whole face,
+     "#" is ink. Rows from `mouth` down are the mouth, swapped for the talking
+     mouth (centre `cy`, half-width `w`, `h` as it opens) during a voice line. */
+  var PIXEL_FACES = {
+    smug: { mouth: 8, cy: -0.5, w: 0.3, h: 0.3, rows: [
+      "............",
+      "............",
+      "............",
+      "..####.####.",
+      "...#....#...",
+      ".....##.....",
+      ".....##.....",
+      "....####....",
+      ".#........#.",
+      ".##########.",
+      "............",
+      "............"
+    ] },
+    tiny: { mouth: 10, cy: -0.3, w: 0.13, h: 0.12, rows: [
+      ".................",
+      ".................",
+      ".................",
+      ".................",
+      ".................",
+      ".................",
+      ".................",
+      ".................",
+      ".......#.#.......",
+      ".................",
+      ".......#.#.......",
+      ".......###.......",
+      ".................",
+      ".................",
+      ".................",
+      ".................",
+      "................."
+    ] }
+  };
   function drawFace(at, facing, rgb) {
     if (!facing[1] || save.face === "blank") return;
     var lum = 0.3 * rgb[0] + 0.59 * rgb[1] + 0.11 * rgb[2];
@@ -775,7 +898,7 @@
     if (px < 4) return;
     var speed = sleeping ? 0 : len(v), wide = 1 + Math.min(0.9, speed / 9);
     var blink = sleeping && (clock % 3.7) < 0.13;
-    var kind = finale ? (save.face === "blank" ? "smile" : save.face === "cool" || save.face === "cat" ? save.face : "happy") : save.face;
+    var kind = finale ? (save.face === "blank" ? "smile" : save.face === "cool" || save.face === "cat" || PIXEL_FACES[save.face] ? save.face : "happy") : save.face;
     ctx.save();
     ctx.strokeStyle = ink; ctx.fillStyle = ink; ctx.lineCap = "round"; ctx.lineJoin = "round";
     ctx.lineWidth = Math.max(1, px * 0.09);
@@ -786,6 +909,25 @@
     };
     var dotAt = function (u, vv, r) { var s = facePoint(u, vv, at); ctx.beginPath(); ctx.arc(s[0], s[1], Math.max(0.8, px * r), 0, Math.PI * 2); ctx.fill(); };
     var eyeY = 0.28, eyeX = 0.38;
+    /* a pixel-art face: drawn cell by cell from its 12 x 12 grid */
+    if (PIXEL_FACES[kind]) {
+      var talking = sfx.talk(), pf = PIXEL_FACES[kind], n = pf.rows.length, d = 2 / n;
+      pf.rows.forEach(function (row, gy) {
+        if (talking && gy >= pf.mouth) return;      /* the talking mouth replaces the drawn one */
+        for (var gx = 0; gx < row.length; gx++) {
+          if (row.charAt(gx) !== "#") continue;
+          var u0 = -1 + gx * d, v0 = 1 - gy * d;
+          poly([facePoint(u0, v0, at), facePoint(u0 + d, v0, at), facePoint(u0 + d, v0 - d, at), facePoint(u0, v0 - d, at)], ink, ink, 0.5);
+        }
+      });
+      if (talking) {
+        var th = pf.h * (0.15 + 0.85 * talking), tw = pf.w * (1 + 0.2 * talking), tl = [];
+        for (var ta = 0; ta < 16; ta++) { var tt = ta / 16 * Math.PI * 2; tl.push(facePoint(Math.cos(tt) * tw, pf.cy + Math.sin(tt) * th, at)); }
+        poly(tl, ink, null);
+      }
+      ctx.restore();
+      return;
+    }
     /* eyes */
     if (kind === "cool") {
       ctx.fillStyle = "#14161c";
@@ -1217,7 +1359,7 @@
 
     banner("Cuboi escaped!", 34, Math.min(1, finaleT * 2), true, 20);
     banner("All " + LEVELS + " levels in " + save.runShots + (save.runShots === 1 ? " shot" : " shots") + (save.escapes > 1 ? "  ·  escape #" + save.escapes : ""), 68, Math.min(1, Math.max(0, finaleT - 0.6) * 2), true, 13);
-    if (finaleT > 1.5) banner("Tap to play again", H - 28, 0.6 + 0.4 * Math.sin(finaleT * 3), true, 13);
+    showAgain(finaleT > 1.5);
     return { v: 0 };
   }
 
@@ -1249,7 +1391,7 @@
       return;
     }
     if (e.button !== 0 && e.pointerType === "mouse") return;
-    if (finale) { if (finaleT > 1.5) { newRun(); update(draw()); } return; }
+    if (finale) return;   /* the party ends with its Play again button, not a click */
     if (won) return;
     /* in flight: a tap is the jump, a pull is the one air sling (decided on release) */
     drag = { x0: e.clientX - r.left, y0: e.clientY - r.top, x: e.clientX - r.left, y: e.clientY - r.top };
@@ -1429,7 +1571,7 @@
     function close() {
       if (gone) return; gone = true;
       el.classList.add("is-out");
-      if (save.level === 1 && !finale) sfx.greet();   /* Cuboi says hello as level 1 opens */
+      if (!finale) sfx.greet(save.level);   /* the opening level's line: hello on 1, or a saved level's own */
       setTimeout(function () { el.remove(); }, 450);
     }
     /* Play once the card is actually on screen, not while it is below the fold. */
