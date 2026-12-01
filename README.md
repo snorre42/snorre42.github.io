@@ -1,9 +1,8 @@
 # swlportfolio.com
 
-Personal portfolio for Snorre — Technical Artist & real-time 3D developer.
+Personal portfolio for Meg selv da- Technical Artist & real-time 3D developer.
 
-Plain HTML, CSS and vanilla JavaScript. **No framework and no build step** — GitHub Pages
-serves these files exactly as they are.
+HTML, CSS and vanilla JavaScript.
 
 ---
 
