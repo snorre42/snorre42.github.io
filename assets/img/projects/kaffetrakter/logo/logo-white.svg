@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <!-- the riser pipe and base: one line -->
+  <path d="M404 456 H166 A80 80 0 0 1 86 376 V136 A80 80 0 0 1 166 56 H242 A58 58 0 0 1 300 114 V128" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- shower head -->
+  <rect x="244" y="122" width="112" height="30" rx="15" fill="#FFFFFF"/>
+  <!-- filter cone, with the holder ring as a gap -->
+  <path d="M178 188 H422 L399 244 H201 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M216 280 H384 L363 331 H237 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round"/>
+  <!-- drop -->
+  <path d="M300 354 C313 374 325 386 325 401 A25 25 0 0 1 275 401 C275 386 287 374 300 354 Z" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- ===========================================================================
+     PROJECT PAGE TEMPLATE
+     ---------------------------------------------------------------------------
+     To add a project:
+       1. Copy this file to projects/<your-slug>.html
+       2. Change every line marked "EDIT" below.
+       3. Add a matching object to assets/js/projects.js with the same slug.
+     Everything else — hero, datasheet, breakdown, demo, video, gallery, pager —
+     is generated from that data. There is nothing else to edit in here.
+     =========================================================================== -->
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- EDIT --><title>PROJECT TITLE — Snorre WL</title>
+  <!-- EDIT --><meta name="description" content="One or two sentences describing this project.">
+
+  <!-- EDIT --><link rel="canonical" href="https://swlportfolio.com/projects/YOUR-SLUG.html">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+
+  <meta property="og:type" content="article">
+  <!-- EDIT --><meta property="og:title" content="PROJECT TITLE — Snorre WL">
+  <!-- EDIT --><meta property="og:description" content="One line describing this project.">
+  <!-- EDIT --><meta property="og:url" content="https://swlportfolio.com/projects/YOUR-SLUG.html">
+  <!-- EDIT --><meta property="og:image" content="https://swlportfolio.com/assets/img/projects/YOUR-SLUG/hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <!-- The two faces that draw first, preloaded so the page does not paint in a fallback. -->
+  <link rel="preload" href="../assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/tektur-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Theme before first paint, so there is no flash: light unless the visitor chose dark or disco. -->
+  <script>(function(){try{var t=localStorage.getItem("swl-theme");if(t==="dark"||t==="disco")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <!-- The page is built by site.js. Do not paint until it has run (the marker
+       sits after the scripts), so a visitor never sees the empty shell. -->
+  <link rel="expect" href="#built" blocking="render">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+
+<!-- EDIT: data-slug must exactly match the slug in projects.js -->
+<body data-base="../" data-slug="YOUR-SLUG">
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div id="nav"></div>
+
+  <main class="main" id="main" data-project>
+    <noscript>
+      <p class="t-lead" style="padding-block:4rem">
+        This project page is generated with JavaScript from
+        <code>assets/js/projects.js</code>. Please enable JavaScript to view it.
+      </p>
+    </noscript>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../assets/js/projects.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <div id="built" hidden></div>
+</body>
+</html>

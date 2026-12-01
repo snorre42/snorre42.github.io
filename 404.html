@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Page not found — Snorre WL</title>
+  <meta name="description" content="That page is not here. The projects are.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <!-- The two faces that draw first. Preloading them stops the hero from
+       painting in a fallback and reflowing. -->
+  <link rel="preload" href="/assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/tektur-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Theme before first paint, so there is no flash: light unless the visitor chose dark or disco. -->
+  <script>(function(){try{var t=localStorage.getItem("swl-theme");if(t==="dark"||t==="disco")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <!-- The page is built by site.js. Do not paint until it has run (the marker
+       sits after the scripts), so a visitor never sees the empty shell. -->
+  <link rel="expect" href="#built" blocking="render">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+
+<!-- GitHub Pages serves this file for any path it does not have. Absolute
+     asset paths, because it can be served from any depth. -->
+<body data-page="404">
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div id="nav"></div>
+
+  <main class="main" id="main">
+    <section class="hero">
+      <div class="hero__text">
+        <h1 class="t-display hero__title">
+          <span class="hero__line"><span>That page is</span></span>
+          <span class="hero__line"><span class="hero__accent">not here.</span></span>
+        </h1>
+        <p class="t-lead hero__intro">
+          Error 404: the link is wrong, or the page moved. Everything that does exist is one list away —
+          or press <kbd>Ctrl</kbd>&nbsp;/&nbsp;<kbd>&#8984;</kbd> <kbd>K</kbd> to jump straight to a project.
+        </p>
+        <p class="hero__play"><a href="/">Back to the home page <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="aside-grid">
+        <h2 class="t-label">All projects</h2>
+        <div data-project-list></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="/assets/js/projects.js"></script>
+  <script src="/assets/js/site.js"></script>
+  <div id="built" hidden></div>
+</body>
+</html>

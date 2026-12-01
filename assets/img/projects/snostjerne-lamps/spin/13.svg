@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900" role="img" aria-label="Placeholder: Snostjerne lamp turntable frame 13 of 24">
+  <rect width="900" height="900" fill="#f7f8fa"/>
+  <rect x="10" y="10" width="880" height="880" fill="none" stroke="#c4cad6" stroke-width="2" stroke-dasharray="10 8"/>
+  <line x1="450" y1="10" x2="450" y2="260" stroke="#aeb4c0" stroke-width="3"/>
+  <circle cx="450" cy="420" r="170" fill="#fdf0d2" opacity="0.75"/>
+  <polygon points="450.0,392.3 476.0,409.4 424.0,409.4" fill="#c3c3c9" stroke="#8e939f" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="403.9,450.4 414.4,412.3 443.0,455.7" fill="#cbcbd1" stroke="#8e939f" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="496.1,450.4 457.0,455.7 485.6,412.3" fill="#cbcbd1" stroke="#8e939f" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="450.0,532.9 424.0,457.1 476.0,457.1" fill="#cfcfd5" stroke="#8e939f" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="399.3,356.5 448.1,376.0 407.5,408.5" fill="#cfcfd5" stroke="#8e939f" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="500.7,356.5 492.5,408.5 451.9,376.0" fill="#cfcfd5" stroke="#8e939f" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="316.3,420.0 409.6,394.0 409.6,446.0" fill="#d4d4da" stroke="#8e939f" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="583.7,420.0 490.4,446.0 490.4,394.0" fill="#d4d4da" stroke="#8e939f" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="384.7,501.7 405.1,434.5 445.7,467.0" fill="#d8d8de" stroke="#8e939f" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="515.3,501.7 454.3,467.0 494.9,434.5" fill="#d8d8de" stroke="#8e939f" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="450.0,272.9 476.0,379.8 424.0,379.8" fill="#d8d8de" stroke="#8e939f" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="375.0,370.5 438.5,381.2 409.8,424.6" fill="#dcdce2" stroke="#8e939f" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="525.0,370.5 490.2,424.6 461.5,381.2" fill="#dcdce2" stroke="#8e939f" stroke-width="1.5" stroke-linejoin="round"/>
+  <polygon points="450.0,488.8 424.0,433.7 476.0,433.7" fill="#e4e4ea" stroke="#8e939f" stroke-width="1.5" stroke-linejoin="round"/>
+  <circle cx="450.0" cy="420.0" r="46" fill="#e6e8ee" stroke="#8e939f" stroke-width="1.5"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle"><text x="450" y="808" fill="#1c66e0" font-size="30" letter-spacing="2">TODO — REPLACE WITH PHOTOS</text><text x="450" y="848" fill="#5d6474" font-size="24" letter-spacing="1.5">turntable frame 13 / 24</text></g>
+</svg>

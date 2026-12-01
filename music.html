@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Music — Snorre WL</title>
+  <meta name="description" content="Music by Snorre, released as Snowray: every track with its SoundCloud player.">
+
+  <link rel="canonical" href="https://swlportfolio.com/music.html">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+
+  <!-- Social share card. TODO: replace og-image.svg with a real 1200x630 JPG or PNG.
+       Most social platforms will not render an SVG preview. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Music — Snorre WL">
+  <meta property="og:description" content="Real-time 3D, flight simulation, configurators and VR. Unreal Engine and Three.js.">
+  <meta property="og:url" content="https://swlportfolio.com/music.html">
+  <meta property="og:image" content="https://swlportfolio.com/assets/img/placeholder/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- The two faces that draw first. Preloading them stops the hero from
+       painting in a fallback and reflowing. -->
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/tektur-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Theme before first paint, so there is no flash: light unless the visitor chose dark or disco. -->
+  <script>(function(){try{var t=localStorage.getItem("swl-theme");if(t==="dark"||t==="disco")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <!-- The page is built by site.js. Do not paint until it has run (the marker
+       sits after the scripts), so a visitor never sees the empty shell. -->
+  <link rel="expect" href="#built" blocking="render">
+  <!-- The players come from SoundCloud: open the connection while the page loads. -->
+  <link rel="preconnect" href="https://w.soundcloud.com">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+
+<body data-page="music">
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div id="nav"></div>
+
+  <main class="main" id="main">
+
+    <section class="phero music">
+      <h1 class="t-h1">Music</h1>
+      <p class="t-lead music__lead">Tracks I make as Snowray. <span class="music__count" data-song-count></span></p>
+      <p class="music__about">I make music in FL Studio for games and personal use. No AI use. I make electronic music mostly and focus on creating good melodies and the right energy.</p>
+      <p class="phero__links"><a class="song__link" href="https://soundcloud.com/snowray" target="_blank" rel="noopener">All of it on SoundCloud ↗</a></p>
+      <!-- The visualizer from the Audio Visualizer project, loaded only when switched on. -->
+      <div class="viz" data-viz>
+        <button type="button" class="bio__gravity viz__toggle" data-viz-toggle aria-pressed="false" aria-controls="viz-stage">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 10v-2M5 12V5M8 14V2M11 11V6M14 9V7"/></svg>
+          <span data-label>Turn on the visualizer</span>
+        </button>
+        <div class="viz__stage" id="viz-stage" hidden></div>
+        <p class="viz__note" hidden>SoundCloud plays in its own frame, so the visualizer cannot hear it directly. Press <b>SYSTEM</b> in the visualizer and share this tab with its audio (Chrome and Edge), or use <b>MIK</b> to listen through your microphone.</p>
+      </div>
+    </section>
+
+    <!-- The songs come from window.SONGS in assets/js/projects.js. -->
+    <section class="section songs-section">
+      <div class="songs" data-songs></div>
+    </section>
+
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="assets/js/projects.js"></script>
+  <script src="assets/js/site.js"></script>
+  <div id="built" hidden></div>
+</body>
+</html>

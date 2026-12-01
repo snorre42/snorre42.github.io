@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Cuboi's Escape: a cube with a face on a grey level, a gold coin beside it">
+  <rect width="1200" height="750" fill="#f7f8fa"/>
+  <!-- floor slab -->
+  <polygon points="600,150 1090,375 600,600 110,375" fill="#a9acb5"/>
+  <polygon points="110,375 600,600 600,660 110,435" fill="#7f838d"/>
+  <polygon points="600,600 1090,375 1090,435 600,660" fill="#8f939d"/>
+  <g stroke="#8b8f99" stroke-width="2" opacity="0.55">
+    <line x1="232" y1="319" x2="722" y2="544"/><line x1="355" y1="263" x2="845" y2="488"/><line x1="477" y1="206" x2="967" y2="431"/>
+    <line x1="477" y1="544" x2="967" y2="319"/><line x1="355" y1="488" x2="845" y2="263"/><line x1="232" y1="431" x2="722" y2="206"/>
+  </g>
+  <line x1="110" y1="375" x2="1090" y2="375" stroke="#d8283f" stroke-width="3" opacity="0.7"/>
+  <line x1="600" y1="150" x2="600" y2="600" stroke="#5aa000" stroke-width="3" opacity="0.7"/>
+  <!-- a block -->
+  <polygon points="760,300 880,355 880,255 760,200" fill="#8f939d"/>
+  <polygon points="640,355 760,300 760,200 640,255" fill="#b7bac2"/>
+  <polygon points="640,255 760,200 880,255 760,310" fill="#d6d8dd"/>
+  <!-- coin -->
+  <ellipse cx="760" cy="150" rx="46" ry="52" fill="#e9a820" stroke="#a8720a" stroke-width="5"/>
+  <line x1="760" y1="202" x2="760" y2="248" stroke="#a8720a" stroke-width="3" stroke-dasharray="6 6" opacity="0.6"/>
+  <!-- the cube -->
+  <polygon points="360,470 470,415 470,300 360,355" fill="#8ea0d0"/>
+  <polygon points="250,415 360,470 360,355 250,300" fill="#c6d0ec"/>
+  <polygon points="250,300 360,245 470,300 360,355" fill="#e2e8f7"/>
+  <polygon points="250,300 360,245 470,300 470,415 360,470 250,415" fill="none" stroke="#e8791c" stroke-width="5" stroke-linejoin="round"/>
+  <!-- face on the near side -->
+  <circle cx="282" cy="345" r="7" fill="#1b1d24"/><circle cx="326" cy="367" r="7" fill="#1b1d24"/>
+  <path d="M283 388 Q305 412 330 400" fill="none" stroke="#1b1d24" stroke-width="5" stroke-linecap="round"/>
+  <!-- title -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#5d6474" font-size="26" letter-spacing="3">
+    <text x="60" y="700">CUBOI'S ESCAPE · CANVAS 2D · NO LIBRARIES</text>
+  </g>
+</svg>

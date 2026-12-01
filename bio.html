@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Bio — Snorre WL</title>
+  <meta name="description" content="Snorre Wiken Langfeldt: developer and creative technologist in Oslo, working with game development in Unreal Engine, product design and 3D art.">
+
+  <link rel="canonical" href="https://swlportfolio.com/bio.html">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+
+  <!-- Social share card. TODO: replace og-image.svg with a real 1200x630 JPG or PNG.
+       Most social platforms will not render an SVG preview. -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Bio — Snorre WL">
+  <meta property="og:description" content="Game development in Unreal Engine, product design and 3D art. Education, experience and skills.">
+  <meta property="og:url" content="https://swlportfolio.com/bio.html">
+  <meta property="og:image" content="https://swlportfolio.com/assets/img/placeholder/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- The two faces that draw first. Preloading them stops the hero from
+       painting in a fallback and reflowing. -->
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/tektur-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Theme before first paint, so there is no flash: light unless the visitor chose dark or disco. -->
+  <script>(function(){try{var t=localStorage.getItem("swl-theme");if(t==="dark"||t==="disco")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <!-- The page is built by site.js. Do not paint until it has run (the marker
+       sits after the scripts), so a visitor never sees the empty shell. -->
+  <link rel="expect" href="#built" blocking="render">
+  <link rel="preload" href="assets/img/bio/portrait.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+
+<body data-page="bio">
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div id="nav"></div>
+
+  <main class="main" id="main">
+
+    <!-- The words marked data-gravity are the ones the gravity switch lets
+         fall. Edit the text freely; the physics finds the words itself.
+         See assets/js/gravity.js -->
+    <section class="phero bio">
+      <div class="bio__head">
+        <h1 class="t-h1 bio__name" data-gravity>Snorre WL</h1>
+        <p class="t-lead bio__role" data-gravity>Technical Artist &amp; real-time 3D developer, Oslo.</p>
+      </div>
+      <figure class="bio__portrait">
+        <img src="assets/img/bio/portrait.webp" width="574" height="799" alt="Portrait of Snorre Wiken Langfeldt" fetchpriority="high" decoding="async">
+        <figcaption><a class="song__link" href="https://vsco.co/snorrewl/gallery" target="_blank" rel="noopener">More pictures of me on VSCO ↗</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="about">
+      <div class="aside-grid">
+        <div class="bio__side">
+          <h2 class="t-label">About</h2>
+          <button type="button" class="bio__gravity" data-gravity-toggle aria-pressed="false">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4.5 7.5 8 11l3.5-3.5M3 14h10"/></svg>
+            <span data-label>Turn on gravity</span>
+          </button>
+          <p class="bio__hint">Every word is a rigid body. Grab one and throw it. <kbd>Esc</kbd> puts them back.</p>
+        </div>
+
+        <div class="about__body">
+          <p data-gravity>
+            My name is Snorre Wiken Langfeldt. I&rsquo;m a developer and creative technologist
+            working with product design, game development and 3D art. I enjoy building systems,
+            experimenting with new ideas, and turning creative concepts into playable experiences.
+          </p>
+          <p data-gravity>
+            I have a strong technical background in Unreal Engine, 3D production and prototyping,
+            with experience in game development, VR/XR, product design and leading technical teams,
+            combining design with a practical understanding of engineering. I&rsquo;ve been making
+            products and games since 2021. Most of the projects here are personal; some are ones
+            I&rsquo;ve been fortunate to contribute to.
+          </p>
+          <p data-gravity>
+            I aim to make projects that are both technically solid and creatively exciting, and
+            I&rsquo;m always looking forward to collaborating, learning new technologies and
+            contributing to innovative projects.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="background">
+      <div class="aside-grid">
+        <div class="bio__side">
+          <h2 class="t-label">Background</h2>
+        </div>
+        <dl class="datasheet">
+          <div class="datasheet__row datasheet__row--wide">
+            <dt class="t-label">Education</dt>
+            <dd><ul class="datasheet__list"><li>Game art, online bachelor &mdash; Xamk, 2026&ndash;</li><li>Technology and product development &mdash; NMBU</li></ul></dd>
+          </div>
+          <div class="datasheet__row datasheet__row--wide">
+            <dt class="t-label">Experience</dt>
+            <dd><ul class="datasheet__list"><li>Game developer, Reachout &mdash; 2024&ndash;present</li><li>Freelance on Upwork &mdash; 2024&ndash;2026</li></ul></dd>
+          </div>
+          <div class="datasheet__row datasheet__row--wide">
+            <dt class="t-label">Game development</dt>
+            <dd><div class="chips"><span class="chip">Unreal Engine</span><span class="chip">Blueprints</span><span class="chip">C++</span><span class="chip">Unity</span><span class="chip">Blender</span><span class="chip">Houdini FX</span><span class="chip">Substance Painter</span><span class="chip">Substance Designer</span><span class="chip">Photoshop</span><span class="chip">Gaea</span><span class="chip">MoCap</span><span class="chip">VR development</span><span class="chip">AI implementations</span></div></dd>
+          </div>
+          <div class="datasheet__row datasheet__row--wide">
+            <dt class="t-label">Engineering</dt>
+            <dd><div class="chips"><span class="chip">SolidWorks</span><span class="chip">Ansys (fluid, mechanical)</span><span class="chip">Prototyping</span><span class="chip">FDM and SLA 3D printing</span><span class="chip">CNC milling</span><span class="chip">Arduino</span><span class="chip">Soldering</span><span class="chip">Glass-fibre moulds</span><span class="chip">Vinyl wrapping</span><span class="chip">VESC Tool</span><span class="chip">Web development</span></div></dd>
+          </div>
+          <div class="datasheet__row datasheet__row--wide">
+            <dt class="t-label">Also</dt>
+            <dd><div class="chips"><span class="chip">DaVinci Resolve</span><span class="chip">FL Studio</span><span class="chip">Canva</span></div></dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="contact" data-contact></section>
+
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="assets/js/projects.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/gravity.js"></script>
+  <div id="built" hidden></div>
+</body>
+</html>

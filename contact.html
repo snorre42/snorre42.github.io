@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Contact — Snorre WL</title>
+  <meta name="description" content="Get in touch with Snorre WL: email, LinkedIn, GitHub and ArtStation.">
+
+  <link rel="canonical" href="https://swlportfolio.com/contact.html">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+
+  <!-- Social share card. TODO: replace og-image.svg with a real 1200x630 JPG or PNG.
+       Most social platforms will not render an SVG preview. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact — Snorre WL">
+  <meta property="og:description" content="Email, LinkedIn, GitHub and ArtStation.">
+  <meta property="og:url" content="https://swlportfolio.com/contact.html">
+  <meta property="og:image" content="https://swlportfolio.com/assets/img/placeholder/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- The two faces that draw first. Preloading them stops the hero from
+       painting in a fallback and reflowing. -->
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/tektur-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Theme before first paint, so there is no flash: light unless the visitor chose dark or disco. -->
+  <script>(function(){try{var t=localStorage.getItem("swl-theme");if(t==="dark"||t==="disco")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <!-- The page is built by site.js. Do not paint until it has run (the marker
+       sits after the scripts), so a visitor never sees the empty shell. -->
+  <link rel="expect" href="#built" blocking="render">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+
+<body data-page="contact">
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div id="nav"></div>
+
+  <main class="main" id="main">
+    <!-- Generated from SITE in projects.js (contactLine, availability, links). -->
+    <section class="section contact-page" id="contact" data-contact></section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="assets/js/projects.js"></script>
+  <script src="assets/js/site.js"></script>
+  <div id="built" hidden></div>
+</body>
+</html>

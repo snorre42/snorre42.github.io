@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lamp Configurator — Live Demo</title>
+  <style>
+    :root { color-scheme: light; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: grid;
+      place-items: center;
+      background: #f7f8fa;
+      color: #0b0c10;
+      font: 400 15px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      text-align: center;
+      padding: 2rem;
+      box-sizing: border-box;
+    }
+    .box { max-width: 46ch; }
+    h1 {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #1c66e0;
+      margin: 0 0 1.25rem;
+      font-weight: 400;
+    }
+    p { color: #262a33; margin: 0 0 1rem; }
+    code {
+      color: #1c66e0;
+      background: rgba(28, 102, 224, 0.10);
+      padding: 0.1em 0.4em;
+      border-radius: 2px;
+    }
+    .rule { height: 1px; background: rgba(20,30,60,0.13); margin: 1.75rem 0; }
+    .hint { font-size: 0.8125rem; color: #5d6474; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>TODO — Drop your demo in here</h1>
+
+    <p>
+      This file is the iframe target for the <strong>Lamp Product Configurator</strong>
+      live demo. Replace it with your actual Three.js build.
+    </p>
+
+    <div class="rule"></div>
+
+    <p class="hint">
+      Put everything the demo needs inside <code>demos/lamp-configurator/</code> —
+      its own <code>index.html</code>, scripts, models and textures. Keep paths
+      relative so it works both here and on GitHub Pages.
+    </p>
+
+    <p class="hint">
+      The parent page only loads this file after the visitor clicks
+      <em>Launch live demo</em>, so heavy WebGL never affects page load.
+      To point at an external URL instead, change <code>demo.url</code> for this
+      project in <code>assets/js/projects.js</code>.
+    </p>
+  </div>
+</body>
+</html>

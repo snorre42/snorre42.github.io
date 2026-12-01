@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Placeholder: social share image">
+  <rect width="1200" height="630" fill="#f1f3f7"/>
+  <rect x="12" y="12" width="1176" height="606" fill="none" stroke="#c4cad6" stroke-width="2" stroke-dasharray="10 8"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" text-anchor="middle">
+    <text x="600" y="309" fill="#1c66e0" font-size="36" letter-spacing="3">TODO — ADD MEDIA</text>
+    <text x="600" y="365" fill="#5d6474" font-size="27" letter-spacing="1.5">social share image · 1200×630</text>
+  </g>
+</svg>

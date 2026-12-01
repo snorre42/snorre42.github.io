@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 2400" width="560" height="2400">
+<path d="M60 2250H290" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+<text x="335" y="2294.02" font-family="Bahnschrift, DIN Alternate, Arial, sans-serif" font-weight="600" font-size="124" fill="#FFFFFF">0</text>
+<path d="M60 2145H160" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+<path d="M60 2040H160" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+<path d="M60 1935H160" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+<path d="M60 1830H160" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+<path d="M60 1725H230" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"/>
+<text x="275" y="1759.08" font-family="Bahnschrift, DIN Alternate, Arial, sans-serif" font-weight="600" font-size="96" fill="#FFFFFF">0.5</text>
+<path d="M60 1620H160" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+<path d="M60 1515H160" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+<path d="M60 1410H160" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+<path d="M60 1305H160" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+<path d="M60 1200H290" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+<text x="335" y="1244.02" font-family="Bahnschrift, DIN Alternate, Arial, sans-serif" font-weight="600" font-size="124" fill="#FFFFFF">1</text>
+<path d="M60 1095H160" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+<path d="M60 990H160" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+<path d="M60 885H160" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+<path d="M60 780H160" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+<path d="M60 675H230" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round"/>
+<text x="275" y="709.08" font-family="Bahnschrift, DIN Alternate, Arial, sans-serif" font-weight="600" font-size="96" fill="#FFFFFF">1.5</text>
+<path d="M60 570H160" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+<path d="M60 465H160" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+<path d="M60 360H160" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+<path d="M60 255H160" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round"/>
+<path d="M60 150H290" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/>
+<text x="335" y="194.02" font-family="Bahnschrift, DIN Alternate, Arial, sans-serif" font-weight="600" font-size="124" fill="#FFFFFF">2 L</text>
+</svg>

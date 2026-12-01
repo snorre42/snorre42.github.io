@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Snorre WL — Technical Artist &amp; Real-Time 3D Developer</title>
+  <meta name="description" content="Technical Artist and real-time 3D developer based in Oslo, Norway. Unreal Engine, Three.js and WebGL, flight simulation and product visualisation.">
+
+  <link rel="canonical" href="https://swlportfolio.com/">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+
+  <!-- Social share card. TODO: replace og-image.svg with a real 1200x630 JPG or PNG.
+       Most social platforms will not render an SVG preview. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Snorre WL — Technical Artist &amp; Real-Time 3D Developer">
+  <meta property="og:description" content="Real-time 3D, flight simulation, configurators and VR. Unreal Engine and Three.js.">
+  <meta property="og:url" content="https://swlportfolio.com/">
+  <meta property="og:image" content="https://swlportfolio.com/assets/img/placeholder/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- The two faces that draw first. Preloading them stops the hero from
+       painting in a fallback and reflowing. -->
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/tektur-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Theme before first paint, so there is no flash: light unless the visitor chose dark or disco. -->
+  <script>(function(){try{var t=localStorage.getItem("swl-theme");if(t==="dark"||t==="disco")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+  <!-- The page is built by site.js. Do not paint until it has run (the marker
+       sits after the scripts), so a visitor never sees the empty shell. -->
+  <link rel="expect" href="#built" blocking="render">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+
+<body data-base="">
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Sidebar + mobile menu are generated here by site.js -->
+  <div id="nav"></div>
+
+  <main class="main" id="main">
+
+    <!-- ===================================================================
+         HERO — edit this text directly. It is plain HTML on purpose so it
+         is readable without JavaScript. The <span class="hero__line">
+         wrappers drive the entrance animation; keep them if you change the
+         wording, and keep each one to a single line.
+         =================================================================== -->
+    <section class="hero">
+      <div class="hero__text">
+        <h1 class="t-display hero__title" data-track-only="engineering">
+          <span class="hero__line"><span>Product design engineer,</span></span>
+          <span class="hero__line"><span class="hero__accent">CAD &amp; simulation.</span></span>
+        </h1>
+        <h1 class="t-display hero__title" data-track-only="creative">
+          <span class="hero__line"><span>Technical Artist &amp;</span></span>
+          <span class="hero__line"><span class="hero__accent">real-time 3D developer.</span></span>
+        </h1>
+
+        <div class="hero__meta">
+          <span class="t-label">Oslo, Norway</span>
+          <span class="t-label">Unreal Engine</span>
+          <span class="t-label">Three.js</span>
+        </div>
+
+        <p class="t-lead hero__intro" data-track-only="engineering">
+          I design physical products from sketch to working prototype: CAD, simulation,
+          prototyping and manufacturing, with a real-time 3D background that makes the
+          visualisation part easy.
+        </p>
+        <p class="t-lead hero__intro" data-track-only="creative">
+          I make simulators where the physics is actually simulated, configurators where the
+          material response is actually correct, and interactive work that holds framerate on
+          hardware people already own.
+        </p>
+        <p class="hero__play" data-track-only="creative">
+          <a href="projects/cubois-escape.html">Play Cuboi's Escape, a physics minigame <span aria-hidden="true">&rarr;</span></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PROJECTS — generated from assets/js/projects.js. Do not edit by hand.
+         =================================================================== -->
+    <section class="section" id="work">
+      <div class="work__head">
+        <h2 class="t-h2">Selected work</h2>
+        <span class="t-label"><span data-project-count>Projects</span> <span class="todo" data-year-range>TODO — confirm year range</span></span>
+      </div>
+
+      <div data-project-list>
+        <noscript>
+          <p class="t-lead" style="padding-block:2rem">
+            The project list is generated with JavaScript. Please enable it, or browse the pages
+            in the <code>/projects/</code> folder directly.
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ARTSTATION — tiles generated from window.ARTSTATION in projects.js. -->
+    <section class="section" id="artstation" data-artstation data-track-only="creative"></section>
+
+    <!-- ===================================================================
+         CONTACT — generated from SITE in projects.js (contactLine,
+         availability, links). The page should end on an ask, not a list.
+         =================================================================== -->
+    <section class="section" id="contact" data-contact></section>
+
+  </main>
+
+  <!-- Footer is generated here by site.js -->
+  <div id="footer"></div>
+
+  <script src="assets/js/projects.js"></script>
+  <script src="assets/js/site.js"></script>
+  <div id="built" hidden></div>
+</body>
+</html>
