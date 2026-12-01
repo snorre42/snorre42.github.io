@@ -126,30 +126,34 @@
 
   function genLevel(n) {
     var blocks = [], coins = [], tries = 0, i;
-    var count = Math.min(6, 3 + Math.floor(n / 2));
+    var last = n === LEVELS;      /* the last level: more and taller blocks, twice the coins */
+    var count = last ? 8 : Math.min(6, 3 + Math.floor(n / 2));
+    var tall = n === 6 ? 2 : last ? 1.5 : 1;   /* level 6 is the tall one: blocks and coins twice as high */
     var padClear = function (x, z, m) { return Math.hypot(x - PAD[0], z - PAD[2]) > 1.6 + m; };
     var overBlock = function (x, z, m) {
       return blocks.some(function (b) { return Math.abs(b.c[0]-x) < b.h[0]+m && Math.abs(b.c[2]-z) < b.h[2]+m; });
     };
-    while (blocks.length < count && tries++ < 300) {
+    var wide = last ? 0.95 : 1.3;   /* narrower on the last level so all eight fit */
+    while (blocks.length < count && tries++ < 1500) {
       /* tallest block at level 10 tops out at 2.8 m: its coin stays within a sling + jump */
-      var h = [rnd(0.45, 1.3), rnd(0.3, 0.7 + Math.min(0.7, n * 0.07)), rnd(0.45, 1.3)];
+      var h = [rnd(0.45, wide), tall * rnd(0.3, 0.7 + Math.min(0.7, n * 0.07)), rnd(0.45, wide)];
       var c = [rnd(-3.55 + h[0], 3.55 - h[0]), h[1], rnd(-3.55 + h[2], 3.55 - h[2])];
       if (!padClear(c[0], c[2], Math.max(h[0], h[2]))) continue;
       if (blocks.some(function (b) { return Math.abs(b.c[0]-c[0]) < b.h[0]+h[0]+0.4 && Math.abs(b.c[2]-c[2]) < b.h[2]+h[2]+0.4; })) continue;
       blocks.push({ c: c, h: h });
       coins.push([c[0], c[1] + h[1] + 0.55, c[2]]);
     }
-    var floating = 1 + Math.min(2, Math.floor(n / 3));
+    var floating = last ? 8 : 1 + Math.min(2, Math.floor(n / 3));
     for (i = 0, tries = 0; i < floating && tries++ < 200;) {
-      var x = rnd(-3.2, 3.2), z = rnd(-3.2, 3.2), y = rnd(1.6, 2.2 + Math.min(1.1, n * 0.11));
+      var x = rnd(-3.2, 3.2), z = rnd(-3.2, 3.2), y = tall * rnd(1.6, 2.2 + Math.min(1.1, n * 0.11));
       if (!padClear(x, z, 0.6) || overBlock(x, z, 0.5)) continue;
       coins.push([x, y, z]); i++;
     }
-    for (tries = 0; tries < 200; tries++) {
+    var grounded = last ? 4 : 1;
+    for (i = 0, tries = 0; i < grounded && tries++ < 200;) {
       x = rnd(-3.4, 3.4); z = rnd(-3.4, 3.4);
       if (!padClear(x, z, 0.8) || overBlock(x, z, 0.7)) continue;
-      coins.push([x, 0.55, z]); break;
+      coins.push([x, 0.55, z]); i++;
     }
     /* the gem: high up, far from the pad, over open floor or a low block */
     var gem = null, best = -1;
