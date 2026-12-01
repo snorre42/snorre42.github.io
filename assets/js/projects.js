@@ -542,6 +542,56 @@ window.PROJECTS = [
     }
   },
 
+  {
+    slug: "shaver-stand-configurator",
+    title: "Shaver Stand Configurator",
+    short: "Shaver Configurator",
+    category: "Dev projects",
+    year: "TODO",
+    tagline: "A product configurator in Unreal Engine for my 3D-printed shaver stand.",
+    summary:
+      "A real-time configurator for the Shaver Stand, set in a bathroom scene in Unreal Engine. " +
+      "An on-screen menu swaps the stand between eight finishes, from Lemon and Galaxy Blue to " +
+      "Chromy Chrome and Carbon Fibre, and adds or removes the OneBlade and shaver it holds, " +
+      "while the camera moves around the sink. The scene also has weather and time-of-day controls.",
+
+    role: "TODO",
+    contributions: [
+      "Product configurator built in Unreal Engine",
+      "Eight material finishes, swapped at runtime from an on-screen menu",
+      "OneBlade and shaver add-ons switched on and off",
+      "Bathroom scene with weather and time-of-day controls",
+      "The stand itself designed in CAD and 3D-printed (see the Shaver Stand project)"
+    ],
+    platform: "PC",
+    teamSize: "TODO",
+    length: "TODO",
+    engine: "Unreal Engine",
+    tools: ["SolidWorks", "Substance 3D", "TODO — Blueprints / C++?"],
+
+    links: [
+      { label: "The Shaver Stand project", url: "shaver-stand.html" }
+    ],
+
+    hero: {
+      type: "video",
+      src: "assets/video/shaver-stand/configurator.mp4",
+      poster: "assets/img/projects/shaver-stand-configurator/hero.webp",
+      alt: "Clip: the shaver stand in a bathroom scene in Unreal Engine, switching between colours and between the OneBlade and shaver add-ons from an on-screen menu"
+    },
+    thumb: "assets/img/projects/shaver-stand-configurator/thumb.webp",
+
+    breakdown: [],
+
+    gallery: [
+      { group: "Finishes", src: "assets/img/projects/shaver-stand-configurator/gallery-01-galaxy-blue.webp", caption: "Galaxy Blue, OneBlade only", alt: "The stand in a glossy dark blue finish on the marble counter, holding only the OneBlade, with the colour and add-on menu in the corner" },
+      { group: "Finishes", src: "assets/img/projects/shaver-stand-configurator/gallery-02-chromy-chrome.webp", caption: "Chromy Chrome", alt: "The stand in a mirror-chrome finish beside the brass sink, holding the OneBlade, with the menu showing Chromy Chrome selected" }
+    ],
+
+    demo: null,
+    video: null
+  },
+
   /* ---------------------------------------------------------------- 03 --- */
   {
     slug: "lamp-configurator",
