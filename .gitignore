@@ -10,3 +10,6 @@ drafts/
 # Local tooling state
 .claude/
 .impeccable/
+
+# Source sprites for the Disco mode stars (the site uses assets/img/disco/)
+starboi*.png
