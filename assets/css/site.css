@@ -119,7 +119,7 @@
      hook so a future face with a wdth axis can be set expanded in one place. */
   --width-display: 100%;
   --weight-display: 700;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --mono: "Aptos", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --brand: "Tektur", "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
 
   --page-w: 1200px;
