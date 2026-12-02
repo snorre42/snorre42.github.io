@@ -877,7 +877,7 @@ window.PROJECTS = [
     slug: "cubois-escape",
     title: "Cuboi's Escape",
     category: "Mini web games",
-    year: "2026",
+    year: "2025",
     tagline: "Sling Cuboi the cube through ten levels. A physics minigame in vanilla JavaScript, no libraries.",
     summary:
       "Sling Cuboi around a small boxed level to collect coins, ten levels deep. The physics is " +
@@ -886,7 +886,7 @@ window.PROJECTS = [
       "and faces for Cuboi in a small shop. Clear the tenth and there is a dance.",
     game: "cubois-escape",
 
-    role: "Solo developer: design, physics, rendering, UI",
+    role: "Design, physics, voiceover",
     contributions: [
       "Rigid-body integrator: semi-implicit Euler at 240 Hz, quaternion orientation, impulse contacts with Coulomb friction",
       "Contact generation from the cube's corners against every box and each box's corners against the cube",
