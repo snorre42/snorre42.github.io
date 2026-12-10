@@ -821,6 +821,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .cover__logo ~ span { font-size: 0.62em; }
 .cover__symbol { display: block; width: 1.18em; height: auto; margin: 0 0 0.12em 2.1em; }
 .cover__line {
+  grid-row: 3;
   grid-column: 2 / -1;
   margin-top: 1.1rem;
   max-width: 34ch;
@@ -848,7 +849,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .cover__title span:first-child:not(.cover__logo) { background-image: linear-gradient(180deg, var(--ink) var(--pull), var(--text) 0); }
   .cover__symbol { display: none; }
   .cover:has(.cover__logo--tint), .cover:has(.cover__title > span:first-child) { --pull: 1.35rem; }   /* the edge crosses the middle of the letters */
-  .cover__line { grid-column: 1; }
+  .cover__line { grid-column: 1; grid-row: 4; }
   .cover--shade .cover__pic { position: relative; }
   .cover--shade .cover__pic::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, rgba(8, 8, 14, 0.88) 75%); }
 }
@@ -2758,3 +2759,37 @@ body[data-track="engineering"] [data-track-only]:not([data-track-only="engineeri
 .gallery__group { margin-top: clamp(1.75rem, 4vw, 2.75rem); }
 .gallery__group-name { padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); }
 .gallery--sub { margin-top: 1rem; content-visibility: visible; grid-template-columns: repeat(auto-fill, minmax(min(100%, 23rem), 1fr)); }  /* auto-fill: a lone image stays one column wide */
+
+/* --- Story board (Superdiver) ----------------------------------------------
+   One pale board in every theme: the renders share its colour, so the product
+   sits on it without a frame. Callouts are lines on wide screens, numbers on
+   small ones. */
+.board { margin-top: clamp(2.5rem, 6vw, 4.5rem); padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.1rem, 5vw, 4rem); background: var(--ground); color: #14151a; display: grid; gap: clamp(4rem, 10vw, 8rem); }
+.board h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; color: inherit; text-wrap: balance; }
+.board p { margin-top: 0.9rem; max-width: 46ch; line-height: 1.6; color: #34363f; }
+.board img { display: block; width: 100%; height: auto; }
+.board__ink { mix-blend-mode: multiply; }
+.board figure { margin: 0; }
+.board figcaption { margin-top: 0.7rem; font-size: 0.875rem; color: #34363f; }
+.board__step { display: grid; gap: clamp(1.75rem, 4vw, 3rem); align-items: center; }
+.board__step > * { min-width: 0; }
+.board__pics { display: grid; gap: 1.5rem; }
+.board__subject { position: relative; }
+.board__dot { position: absolute; width: 1.5rem; height: 1.5rem; margin: -0.75rem 0 0 -0.75rem; border-radius: 50%; background: #fff; color: #14151a; font-size: 0.8125rem; font-weight: 600; line-height: 1.5rem; text-align: center; }
+.board__notes { margin: 1.5rem 0 0; padding: 0 0 0 1.6rem; display: grid; gap: 0.4rem; list-style: decimal; }
+@media (min-width: 48rem) {
+  .board__step { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .board__step--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .board__step--flip .board__text { order: 2; }
+  .board__step--wide { grid-template-columns: minmax(0, 1fr); }
+  .board__step--wide .board__pics { grid-template-columns: 1.255fr 1fr; gap: clamp(1rem, 2vw, 1.5rem); }   /* equal heights: the two pictures are 1.6 and 1.275 wide */
+  .board__called { --w: 0.64; --side: calc((1 - var(--w)) / 2); position: relative; }
+  .board__subject { width: calc(var(--w) * 100%); margin-inline: auto; }
+  .board__dot { width: 0.6rem; height: 0.6rem; margin: -0.3rem 0 0 -0.3rem; font-size: 0; box-shadow: 0 0 0 1px #14151a; }
+  .board__notes { position: absolute; inset: 0; margin: 0; padding: 0; display: block; list-style: none; pointer-events: none; }
+  .board__note { position: absolute; top: var(--y); display: flex; align-items: center; gap: 0.75rem; transform: translateY(-50%); font-size: clamp(0.875rem, 1.2vw, 1rem); line-height: 1.3; }
+  .board__note span { max-width: 9.5rem; }
+  .board__note::after { content: ""; flex: 1; height: 1px; background: #14151a; opacity: 0.55; }
+  .board__note--left { left: 0; width: calc((var(--side) + var(--x) * var(--w)) * 100% - 0.3rem); }
+  .board__note--right { right: 0; width: calc((var(--side) + (1 - var(--x)) * var(--w)) * 100% - 0.3rem); flex-direction: row-reverse; }
+}

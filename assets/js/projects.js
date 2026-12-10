@@ -867,7 +867,8 @@ window.PROJECTS = [
         chapters: [
           { at: "0:20", label: "Gym" },
           { at: "2:50", label: "Building system" },
-          { at: "5:20", label: "Product design drawing" }
+          { at: "5:20", label: "Product design drawing" },
+          { at: "6:50", label: "Immersive Experience" }
         ] }
     ]
   },
@@ -946,6 +947,12 @@ window.PROJECTS = [
 
           "The hands have two constraints. One links them to the whole body, so the body follows when the player climbs. The other keeps the hands from moving the player around unless they are holding something."
         ]
+      },
+      {
+        heading: "Use of AI",
+        body: [
+          "No AI was used to develop the simulation. The only AI in it is the ChatGPT-based model that drives the NPCs in the shop."
+        ]
       }
     ],
 
@@ -974,6 +981,7 @@ window.PROJECTS = [
       title: "Product design in VR",
       chapters: [
         { at: "5:20", label: "Product design drawing" },
+        { at: "6:50", label: "Immersive Experience" },
         { at: "2:50", label: "Building system" },
         { at: "0:20", label: "Gym" }
       ]
@@ -1135,8 +1143,65 @@ window.PROJECTS = [
         { logo: "assets/img/projects/superdiver/cover-wordmark.webp", alt: "Superdiver", width: 1200, height: 180, tint: true },
         "Underwater", "Scooter"
       ],
-      line: "An electric scooter for the water, held by hand or strapped to the feet",
-      marks: "scooter"
+      line: "An electric scooter for the water, held by hand or strapped to the feet"
+    },
+
+    /* The story on one grey board. The ground is the render's own background, so it has no edge. */
+    board: {
+      ground: "#c2c4ce",
+      steps: [
+        {
+          heading: "It started as a sketch",
+          text: "Battery and electronics in a sealed tube, the motor below, and a platform on each side for hands or feet. The blue lines are water drawn past the motor to cool it.",
+          pics: [{ src: "assets/img/projects/superdiver/board-sketch.webp", width: 1500, height: 1541, ink: true, alt: "An early digital sketch of the scooter with handwritten Norwegian labels for the lid, battery, ESC, switch, hand and foot grip, controller, motor, propeller and bottom cover, and blue lines for the water flow" }]
+        },
+        {
+          heading: "The finished design",
+          text: "The layout from the sketch, worked out in SolidWorks around the real parts.",
+          wide: true, size: 0.64,
+          pics: [{ src: "assets/img/projects/superdiver/board-design.webp", width: 1019, height: 944, alt: "A render of the finished black scooter from the front, with the platforms folded out, one of them with a foot strap and the controller" }],
+          notes: [
+            { at: [42, 13], side: "left", label: "Lid sealed with TPU" },
+            { at: [41, 36], side: "left", label: "Battery and electronics inside" },
+            { at: [13.5, 60], side: "left", label: "Handle and footplate in one" },
+            { at: [56, 25.5], side: "right", label: "GoPro mount" },
+            { at: [88.5, 40], side: "right", label: "Controller with display" },
+            { at: [64, 83], side: "right", label: "Guard around the propeller" }
+          ]
+        },
+        {
+          heading: "Held by hand or strapped to the feet",
+          text: "The platforms fold out and work both ways, and the controller clips onto the handle.",
+          wide: true,
+          pics: [
+            { src: "assets/img/projects/superdiver/gallery-31-concept-photo.webp", width: 2000, height: 1250, caption: "By hand (photo montage)", alt: "A photo montage of a snorkeller underwater being pulled by the black scooter, holding one platform in each hand" },
+            { src: "assets/img/projects/superdiver/gallery-30-platform-feet.webp", width: 789, height: 619, caption: "On the feet", alt: "A render from above of a figure standing on the two platforms, the blue-shoed feet strapped in on either side of the black scooter body, with the controller on the right handle" }
+          ]
+        },
+        {
+          heading: "Less drag",
+          text: "Flow simulation in SolidWorks at 2.5 m/s. From the first concept model to the final design, drag went from about 101 N to 92 N.",
+          flip: true,
+          pics: [{ src: "assets/img/projects/superdiver/board-flow.webp", width: 1300, height: 980, alt: "CFD simulation of water flow around the scooter, coloured by velocity" }]
+        },
+        {
+          heading: "Every part",
+          text: "Most of it is 3D-printed. The motor, battery and electronics are bought parts.",
+          wide: true, size: 0.56,
+          pics: [{ src: "assets/img/projects/superdiver/board-exploded.webp", width: 1400, height: 2524, alt: "An exploded view of the scooter's parts from top to bottom: lid, battery and electronics, tube, base with platforms and straps, motor and propeller housing, propeller and bottom guard" }],
+          notes: [
+            { at: [35.5, 19], side: "left", label: "Battery and electronics" },
+            { at: [3, 38.8], side: "left", label: "Foot straps" },
+            { at: [1, 52.5], side: "left", label: "Platform" },
+            { at: [49, 2.5], side: "right", label: "Lid" },
+            { at: [50.5, 32.8], side: "right", label: "Tube" },
+            { at: [99, 38.5], side: "right", label: "Controller" },
+            { at: [50, 69], side: "right", label: "Motor and propeller housing" },
+            { at: [52.5, 87], side: "right", label: "Propeller" },
+            { at: [56, 94], side: "right", label: "Bottom guard" }
+          ]
+        }
+      ]
     },
 
     breakdown: [
@@ -1190,7 +1255,6 @@ window.PROJECTS = [
       { group: "Platform", src: "assets/img/projects/superdiver/gallery-21-display-footplate.webp", caption: "Footplate, strap and controller display", alt: "Close-up render of the footplate with its strap and lattice grip, and the controller display showing speed" },
       { group: "Platform", src: "assets/img/projects/superdiver/gallery-29-platform-render.webp", caption: "The platform with the controller fitted", alt: "A grey render of one platform on white: a lattice footplate with two straps and a heel cup, an oval handle, and the controller with its display clipped on", fit: "contain" },
       { group: "Platform", src: "assets/img/projects/superdiver/gallery-07-handle-renders-sharp.webp", caption: "The platform from four sides", alt: "Renders of the handle and footplate from several angles", fit: "contain" },
-      { group: "Platform", src: "assets/img/projects/superdiver/gallery-30-platform-feet.webp", caption: "Feet strapped in", alt: "A render from above of a figure standing on the two platforms, the blue-shoed feet strapped in on either side of the black scooter body, with the controller on the right handle", fit: "contain" },
       { group: "Parts", src: "assets/img/projects/superdiver/gallery-25-motor.webp", caption: "Waterproof brushless motor", fit: "contain", alt: "The black waterproof brushless motor with its threaded output shaft and three motor leads with bullet connectors" },
       { group: "Parts", src: "assets/img/projects/superdiver/gallery-24-esc.webp", caption: "Flipsky ESC", fit: "contain", alt: "The Flipsky FSESC motor controller with its power leads and connector cables" },
       { group: "Parts", src: "assets/img/projects/superdiver/gallery-22-battery.webp", caption: "Battery pack", fit: "contain", alt: "The 10S2P lithium-ion battery pack with its charging plug and XT60 connector" },
@@ -1203,14 +1267,11 @@ window.PROJECTS = [
       { group: "Prototype", src: "assets/img/projects/superdiver/gallery-19-foot-mounted.webp", caption: "Mounted on the feet", alt: "A figure with the scooter attached to the feet", fit: "contain" },
       { group: "CAD", src: "assets/img/projects/superdiver/gallery-26-first-concept-cad.webp", caption: "First concept model", alt: "The first Superdiver concept as a SolidWorks assembly: a domed battery tube, lattice footplates on each side and a perforated propeller guard, with the feature tree on the left", fit: "contain" },
       { group: "CAD", video: "assets/video/superdiver/exploded-concept.mp4", caption: "First concept model: exploded view", poster: "assets/video/superdiver/exploded-concept-poster.webp", alt: "Clip: the first Superdiver concept model in SolidWorks coming apart and going back together: the domed cap and battery tube lift off, the footplates slide out to each side, and the propeller guard drops away from the motor and propeller" },
-      { group: "CAD", src: "assets/img/projects/superdiver/gallery-08-exploded-view.webp", caption: "Exploded view", alt: "An exploded view of the scooter's parts, top to bottom", fit: "contain" },
       { group: "Analysis", src: "assets/img/projects/superdiver/gallery-10-function-analysis.webp", caption: "Function analysis", alt: "Function analysis diagram: the main goal broken down into functions and parts", fit: "contain" },
       { group: "Analysis", video: "assets/video/superdiver/animation.mp4", caption: "CFD: flow trajectories", poster: "assets/video/superdiver/animation-poster.webp", alt: "Clip: SolidWorks Flow Simulation of water flowing past the scooter, with velocity-coloured flow trajectories around the body, footplates and propeller guard" },
       { group: "Analysis", src: "assets/img/projects/superdiver/gallery-20-goal-plot.webp", caption: "CFD goal plot: drag converged at about 92 N at 2.5 m/s", alt: "SolidWorks Flow Simulation goal plot: drag, average static pressure and two normal-force goals all marked achieved, with drag settling at about 92 N after around 108 iterations", fit: "contain" },
       { group: "Analysis", src: "assets/img/projects/superdiver/gallery-11-cfd-pressure.webp", caption: "CFD: pressure", alt: "CFD simulation in SolidWorks showing pressure on the scooter body" },
-      { group: "Analysis", src: "assets/img/projects/superdiver/gallery-12-cfd-flow.webp", caption: "CFD: flow velocity", alt: "CFD simulation of water flow around the scooter, coloured by velocity" },
       { group: "Analysis", src: "assets/img/projects/superdiver/gallery-13-survey-results.webp", caption: "Survey results", alt: "Bar chart of questionnaire results from experts and hobby users", fit: "contain" },
-      { group: "Concept", src: "assets/img/projects/superdiver/gallery-31-concept-photo.webp", caption: "Concept photo: the scooter in use (photo montage)", alt: "A photo montage of a snorkeller underwater being pulled by the black scooter, holding one platform in each hand" },
       { group: "Concept", src: "assets/img/projects/superdiver/gallery-09-sketch.webp", caption: "Parts sketch", fit: "contain", alt: "Pencil sketch of the scooter's parts in a sketchbook" },
       { group: "Concept", src: "assets/img/projects/superdiver/gallery-27-concept-sketch-page.webp", caption: "Concept sketches: housing, base and water flow", alt: "Sketchbook page: dome shapes for the top cap, the battery and electronics housing, a lock latch, the base, a force diagram of the handle and base, and the propeller with blue arrows showing water flowing past to cool the motor", fit: "contain" },
       { group: "Report", src: "assets/img/projects/superdiver/gallery-28-report-cover.webp", caption: "Semester report, NMBU 2022", alt: "Cover of the SuperDiver semester report (Semesteroppgave 2022) from the Faculty of Science and Technology at NMBU, by Snorre Wiken Langfeldt", fit: "contain" }

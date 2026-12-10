@@ -1441,7 +1441,7 @@
     var n = PROJECTS.filter(function (q) { return q.category === p.category; }).indexOf(p) + 1;
     return (
       '<div class="cover' + (c.beside ? " cover--beside" : "") + (c.serif ? " cover--serif" : "") + (c.shade ? " cover--shade" : "") + '" style="--ink:' + esc(c.ink) + '">' +
-        coverMarks(COVER_MARKS[c.marks]) +
+        (c.marks ? coverMarks(COVER_MARKS[c.marks]) : "") +   /* leave marks out for a card without silhouettes */
         '<span class="cover__num" aria-hidden="true">' + (n < 10 ? "0" : "") + n + "/</span>" +
         '<div class="cover__pic' + (c.strip ? " cover__pic--strip" : "") + '"' + (c.ground ? ' style="background:' + esc(c.ground) + '"' : "") + ">" +
           '<img src="' + esc(url(c.src)) + '" alt="' + esc(plain(c.alt)) + '" width="' + c.width + '" height="' + c.height + '" fetchpriority="high" decoding="async">' +
@@ -1450,6 +1450,41 @@
         '<p class="cover__line">' + esc(plain(c.line)) + "</p>" +
       "</div>"
     );
+  }
+
+  /* board: { ground, steps } is one continuous coloured board that tells the
+     project as a story, above the gallery. Each step has a heading and text, and
+     `pics: [{ src, alt, width, height, caption, ink }]` (ink: a drawing on white
+     that should sit straight on the board). `wide: true` puts the picture under
+     the text; `notes: [{ at: [x, y], side, label }]` then point lines at it, with
+     x and y in percent of the picture. */
+  function boardPic(g) {
+    return '<figure class="board__pic"><img' + (g.ink ? ' class="board__ink"' : "") + ' src="' + esc(url(g.src)) + '" alt="' + esc(plain(g.alt)) +
+      '" width="' + g.width + '" height="' + g.height + '" loading="lazy" decoding="async">' +
+      (g.caption ? "<figcaption>" + esc(g.caption) + "</figcaption>" : "") + "</figure>";
+  }
+  function boardNotes(b) {
+    var notes = b.notes.slice().sort(function (m, n) { return m.at[1] - n.at[1]; });   /* numbered from the top down */
+    return '<div class="board__called"' + (b.size ? ' style="--w:' + b.size + '"' : "") + '><div class="board__subject">' + boardPic(b.pics[0]) +
+        notes.map(function (n, i) {
+          return '<span class="board__dot" aria-hidden="true" style="left:' + n.at[0] + "%;top:" + n.at[1] + '%">' + (i + 1) + "</span>";
+        }).join("") +
+      '</div><ol class="board__notes">' +
+        notes.map(function (n) {
+          return '<li class="board__note board__note--' + n.side + '" style="--x:' + n.at[0] / 100 + ";--y:" + n.at[1] + '%"><span>' + esc(n.label) + "</span></li>";
+        }).join("") +
+      "</ol></div>";
+  }
+  function boardSection(p) {
+    if (!p.board) return "";
+    return '<section class="board" id="story" style="--ground:' + esc(p.board.ground) + '">' +
+      p.board.steps.map(function (b) {
+        return '<div class="board__step' + (b.wide ? " board__step--wide" : "") + (b.flip ? " board__step--flip" : "") + '">' +
+          '<div class="board__text"><h2>' + esc(b.heading) + "</h2><p>" + esc(b.text) + "</p></div>" +
+          (b.notes ? boardNotes(b) : '<div class="board__pics">' + b.pics.map(boardPic).join("") + "</div>") +
+        "</div>";
+      }).join("") +
+    "</section>";
   }
 
   function buildProjectPage() {
@@ -1501,6 +1536,7 @@
 
       (p.video && p.video.top ? (videoHero(p) ? "" : videoSection(p)) + topVideosSection(p) : "") +   /* video: { top: true } puts it right under the hero */
 
+      boardSection(p) +
       gallerySection(p) +   /* pictures first: the quickest way to see what a project is */
       overview(p) +
       breakdown(p) +
