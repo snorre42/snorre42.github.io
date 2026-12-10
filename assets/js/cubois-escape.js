@@ -9,7 +9,7 @@
    coin and the next level is generated, ten in all; clear the tenth and
    Cuboi escapes (fireworks, a dance). Right-drag, arrow keys or the buttons
    orbit the camera.
-   Coins are money: the shop under the canvas sells colours and finishes for
+   Coins are money: the shop in the properties panel sells colours and finishes for
    the cube. Wallet, purchases and the level number persist in localStorage.
 
    The physics is real, not scripted: gravity, semi-implicit Euler at 240 Hz,
@@ -45,7 +45,14 @@
     coins: root.querySelector("[data-sim-coins]"),
     shots: root.querySelector("[data-sim-shots]"),
     v:     root.querySelector("[data-sim-v]"),
-    wallet: root.querySelector("[data-sim-wallet]")
+    wallet: root.querySelector("[data-sim-wallet]"),
+    /* the outliner, the Transform panel and the level tabs */
+    tabs:   root.querySelector("[data-sim-tabs]"),
+    coins2: root.querySelector("[data-sim-coins2]"),
+    state:  root.querySelector("[data-sim-state]"),
+    gem:    root.querySelector("[data-sim-gem]"),
+    gemRow: root.querySelector("[data-sim-gemrow]"),
+    x: root.querySelector("[data-sim-x]"), y: root.querySelector("[data-sim-y]"), z: root.querySelector("[data-sim-z]")
   };
   var shopEl = root.querySelector("[data-sim-shop]");
 
@@ -277,10 +284,10 @@
   function buildShop() {
     if (!shopEl) return;
     var html =
-      '<div class="shop__head"><span class="t-label">Cube shop</span>' +
-      '<span class="shop__wallet t-data"><span class="shop__coin" aria-hidden="true"></span> <b data-wallet>' + save.wallet + '</b> <span class="t-label">coins</span></span></div>';
+      '<div class="shop__head"><span>Cube shop</span>' +
+      '<span class="shop__wallet"><span class="shop__coin" aria-hidden="true"></span> <b data-wallet>' + save.wallet + '</b> coins</span></div>';
     var group = function (label, items, kind) {
-      html += '<div class="shop__group" role="group" aria-label="' + label + '"><span class="t-label">' + label + '</span><div class="shop__row">';
+      html += '<details class="bl__panel"' + (kind === "colour" || kind === "finish" ? " open" : "") + '><summary>' + label + '</summary><div class="shop__row shop__row--' + kind + '" role="group" aria-label="' + label + '">';
       items.forEach(function (it) {
         var sw;
         if (kind === "colour")       sw = '<span class="shop__swatch" style="--sw:' + hex(it.rgb) + '" aria-hidden="true"></span>';
@@ -291,7 +298,7 @@
                 (it.note ? ' title="' + it.note + '"' : "") + '>' +
                 sw + '<span class="shop__name">' + it.name + '</span><span class="shop__cost"></span></button>';
       });
-      html += "</div></div>";
+      html += "</div></details>";
     };
     group("Colour", COLOURS, "colour");
     group("Finish", FINISHES, "finish");
@@ -709,6 +716,59 @@
     F = Math.min(W, H) * 1.17;
   }
 
+  /* Blender's axis gizmo, top right: turns with the camera, drags to orbit,
+     and a click on a ball looks along that axis. Named the Blender way, so Z
+     is up and Y runs along the green line. No ball under the floor: the
+     camera does not go there. */
+  var gizmo = root.querySelector("[data-sim-gizmo]"), gctx = gizmo && gizmo.getContext("2d");
+  var AXES = [
+    { d: [1, 0, 0],  c: "#e8384f", name: "X", yaw: -Math.PI / 2 }, { d: [-1, 0, 0], c: "#e8384f", yaw: Math.PI / 2 },
+    { d: [0, 0, -1], c: "#6ea31a", name: "Y", yaw: Math.PI },      { d: [0, 0, 1],  c: "#6ea31a", yaw: 0 },
+    { d: [0, 1, 0],  c: "#2f7fe0", name: "Z", top: true }
+  ];
+  function gizmoBalls() {
+    return AXES.map(function (a) { var t = view(a.d); return { a: a, x: 80 + t[0] * 58, y: 80 - t[1] * 58, z: t[2] }; })
+               .sort(function (m, n) { return m.z - n.z; });
+  }
+  function drawGizmo() {
+    if (!gctx) return;
+    gctx.clearRect(0, 0, 160, 160);
+    gctx.textAlign = "center"; gctx.textBaseline = "middle"; gctx.font = "700 20px system-ui, sans-serif";
+    gizmoBalls().forEach(function (b) {
+      gctx.strokeStyle = gctx.fillStyle = b.a.c; gctx.lineWidth = 4;
+      if (b.a.name) { gctx.beginPath(); gctx.moveTo(80, 80); gctx.lineTo(b.x, b.y); gctx.stroke(); }
+      gctx.beginPath(); gctx.arc(b.x, b.y, b.a.name ? 17 : 14, 0, Math.PI * 2);
+      if (b.a.name) { gctx.fill(); gctx.fillStyle = "#fff"; gctx.fillText(b.a.name, b.x, b.y + 1); }
+      else { gctx.globalAlpha = 0.25; gctx.fill(); gctx.globalAlpha = 1; gctx.lineWidth = 3; gctx.stroke(); }
+    });
+  }
+  function lookAlong(a) {
+    if (a.top) { camTo.pitch = PITCH_MAX; start(); return; }
+    var turn = (a.yaw - camTo.yaw) % (Math.PI * 2);                 /* the short way round */
+    if (turn > Math.PI) turn -= Math.PI * 2; if (turn < -Math.PI) turn += Math.PI * 2;
+    camTo.yaw += turn; camTo.pitch = PITCH_MIN; start();
+  }
+  if (gizmo) {
+    var grab = null;
+    gizmo.addEventListener("pointerdown", function (e) {
+      e.preventDefault(); grab = { x: e.clientX, y: e.clientY, far: 0 };
+      try { gizmo.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    gizmo.addEventListener("pointermove", function (e) {
+      if (!grab) return;
+      var dx = e.clientX - grab.x, dy = e.clientY - grab.y;
+      grab.far += Math.abs(dx) + Math.abs(dy); grab.x = e.clientX; grab.y = e.clientY;
+      if (grab.far > 4) { orbit(dx * 0.015, dy * 0.012, true); if (!running) draw(); }
+    });
+    gizmo.addEventListener("pointerup", function (e) {
+      var g = grab; grab = null; if (!g || g.far > 4) return;
+      var r = gizmo.getBoundingClientRect(), x = (e.clientX - r.left) * 160 / r.width, y = (e.clientY - r.top) * 160 / r.height;
+      var hit = gizmoBalls().filter(function (b) { return Math.hypot(b.x - x, b.y - y) < 22; }).pop();   /* nearest the eye */
+      if (hit) lookAlong(hit.a);
+    });
+    gizmo.addEventListener("pointercancel", function () { grab = null; });
+  }
+
   var DIST = 13.5, PITCH_MIN = 0.22, PITCH_MAX = 1.25;
   var cam = { yaw: -0.55, pitch: 0.62 }, camTo = { yaw: -0.55, pitch: 0.62 };
   var cy, sy, cp, sp, TO_CAM, EYE, EYE_V, E_R, E_U;
@@ -718,6 +778,7 @@
     EYE = add(mul(TO_CAM, DIST), [0, 0.9, 0]);      /* the camera, in world space */
     EYE_V = view(EYE);
     E_R = [cy, 0, sy]; E_U = [sy, 0, -cy];          /* ground directions: screen right, screen up */
+    drawGizmo();
   }
   function view(a) {
     var x1 = a[0]*cy + a[2]*sy, z1 = -a[0]*sy + a[2]*cy;
@@ -1461,7 +1522,10 @@
   });
 
   /* the buttons under the canvas */
-  /* The shop opens as a panel inside the game screen. */
+  /* The right-hand column (outliner, transform, shop). Beside the viewport and
+     open where there is room; on narrow screens it slides over the game, and
+     playing on or Escape puts it away. */
+  var roomy = window.matchMedia("(min-width: 900px)");
   var shopToggle = root.querySelector("[data-sim-shop-toggle]");
   if (shopToggle && shopEl) {
     var setShop = function (open) {
@@ -1469,8 +1533,10 @@
       shopToggle.setAttribute("aria-expanded", open ? "true" : "false");
     };
     shopToggle.addEventListener("click", function () { setShop(!root.classList.contains("is-shop")); });
-    canvas.addEventListener("pointerdown", function () { setShop(false); });
-    root.addEventListener("keydown", function (e) { if (e.key === "Escape") setShop(false); });
+    canvas.addEventListener("pointerdown", function () { if (!roomy.matches) setShop(false); });
+    root.addEventListener("keydown", function (e) { if (e.key === "Escape" && !roomy.matches) setShop(false); });
+    setShop(roomy.matches);
+    if (roomy.addEventListener) roomy.addEventListener("change", function () { setShop(roomy.matches); });
   }
 
   var btnReset = root.querySelector("[data-sim-reset]"), btnJump = root.querySelector("[data-sim-jump]");
@@ -1514,7 +1580,21 @@
   }, 1000);
 
   function plain() { var n = 0; coins.forEach(function (c) { if (!c.gem) n++; }); return n; }
+  function put(el, text) { if (el && el.textContent !== text) el.textContent = text; }
+  function metres(n) { n = n.toFixed(2); return (n === "-0.00" ? "0.00" : n) + " m"; }
+  var tabbed = 0;
   function update(r) {
+    if (out.tabs && tabbed !== save.level) {
+      tabbed = save.level; var t = "";
+      for (var i = 1; i <= LEVELS; i++) t += "<span" + (i === tabbed ? ' class="is-on"' : i < tabbed ? ' class="is-done"' : "") + ">" + (i === tabbed ? "Level " : "") + i + "</span>";
+      out.tabs.innerHTML = t;
+    }
+    put(out.coins2, (plain() - left) + " / " + plain());
+    put(out.state, finale ? "Escaped" : won ? "Cleared" : sleeping ? "Ready" : "In flight");
+    var gem = coins.filter(function (c) { return c.gem; })[0];
+    if (out.gemRow && out.gemRow.hidden === !!gem) out.gemRow.hidden = !gem;
+    if (gem) put(out.gem, gem.taken ? "Taken" : "+" + GEM_VALUE);
+    put(out.x, metres(p[0])); put(out.y, metres(-p[2])); put(out.z, metres(p[1]));   /* Blender's axes: Z up */
     if (out.level) out.level.textContent = save.level + " / " + LEVELS;
     if (out.coins) out.coins.textContent = (plain() - left) + " / " + plain();
     if (out.shots) out.shots.textContent = String(shots);
@@ -1624,7 +1704,15 @@
   function halt() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
 
   resize();
-  window.addEventListener("resize", function () { resize(); draw(); });
+  function refit() { resize(); if (!running) { if (finale) drawFinale(0); else draw(); } }
+  window.addEventListener("resize", refit);
+  /* opening or closing the right-hand column changes the viewport's width; the
+     redraw is immediate because resizing a canvas wipes it */
+  if ("ResizeObserver" in window) new ResizeObserver(function () {
+    var r = canvas.getBoundingClientRect();
+    if (Math.round(r.width) === W && Math.round(r.height) === H) return;
+    resize(); if (finale) drawFinale(0); else draw();
+  }).observe(canvas);
   buildShop();
 
   splash();

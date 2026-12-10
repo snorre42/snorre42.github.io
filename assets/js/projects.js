@@ -1000,11 +1000,24 @@ window.PROJECTS = [
 
     hero: {
       type: "image",
-      src: "assets/img/projects/superdiver/hero.webp",
-      poster: "assets/img/projects/superdiver/hero.webp",
-      alt: "A render of the Superdiver scooter in glossy blue with a glowing SuperDiver logo panel, the footplates folded out and the controller display mounted on one handle"
+      src: "assets/img/projects/superdiver/hero-black.webp",
+      poster: "assets/img/projects/superdiver/hero-black.webp",
+      aspect: "1833 / 1186",
+      alt: "A render of the glossy black Superdiver scooter on a black background: domed body with the SuperDiver logo and red clips, footplates with straps folded out on both sides, the controller display on the right and the perforated propeller guard below"
     },
     thumb: "assets/img/projects/superdiver/thumb.webp",
+    cover: {
+      src: "assets/img/projects/superdiver/cover-render.webp",
+      width: 1680, height: 908, ground: "#c2c5ce", ink: "#14151a",
+      alt: "A render of the black Superdiver scooter standing upright on a pale background: domed body with the logo, lattice platforms folded out, a foot strap and the controller display on one side, and the perforated propeller guard",
+      title: [
+        { logo: "assets/img/projects/superdiver/cover-symbol.webp", alt: "", width: 480, height: 586, symbol: true },
+        { logo: "assets/img/projects/superdiver/cover-wordmark.webp", alt: "Superdiver", width: 1200, height: 180, tint: true },
+        "Underwater", "Scooter"
+      ],
+      line: "An electric scooter for the water, held by hand or strapped to the feet",
+      marks: "scooter"
+    },
 
     breakdown: [
       {
@@ -1131,6 +1144,17 @@ window.PROJECTS = [
       alt: "A render of the Hypersonic cutting tool on a wooden workbench, with three spare blades, wood chips and a carved wooden figure"
     },
     thumb: "assets/img/projects/hypersonic-cutting-tool/thumb-desk.webp",
+    cover: {
+      src: "assets/img/projects/hypersonic-cutting-tool/gallery-21-render-full.webp",
+      width: 1669, height: 875, ground: "#e4e5e9", strip: true, ink: "#14151a",
+      alt: "The Hypersonic cutting tool on a pale background: green and black body, silver nose ring, red blade holder and a knife blade",
+      title: [
+        { logo: "assets/img/projects/hypersonic-cutting-tool/cover-logo.webp", alt: "Hypersonic", width: 1200, height: 411 },
+        "Cutting", "Tool"
+      ],
+      line: "A handheld electric cutter, from clay model to working prototype",
+      marks: "cutting-tool"
+    },
 
     breakdown: [
       {
@@ -1207,6 +1231,73 @@ window.PROJECTS = [
   },
 
   {
+    slug: "headlamp-torch",
+    title: "Headlamp and Detachable Torch",
+    short: "Headlamp & Torch",
+    category: "Physical products",
+    year: "2024",
+    tagline: "Upwork client project that took me 2 weeks.",
+    summary: "A client project through Upwork: a headlamp with a detachable torch module, one light that serves two use cases. I developed the mechanical concept and form in CAD, focusing on how the detach mechanism, ergonomics and manufacturability would work in a real product.",
+
+    role: "Freelance product designer (Upwork client)",
+    contributions: [
+      "The mechanical concept and the detach mechanism",
+      "Form and ergonomics in CAD",
+      "Designed with manufacturability in mind",
+      "Product renders"
+    ],
+    platform: "Client project (Upwork)",
+    teamSize: "Solo",
+    length: "About 2 weeks",
+    engine: "Fusion 360",
+    tools: ["Blender", "DaVinci Resolve"],
+
+    links: [
+      { label: "On ArtStation", url: "https://www.artstation.com/artwork/BXQZGl" },
+      { label: "Marketing page", url: "headlamp-torch/marketing.html" }
+    ],
+
+    hero: {
+      type: "image",
+      src: "assets/img/projects/headlamp-torch/hero.webp",
+      poster: "assets/img/projects/headlamp-torch/hero.webp",
+      alt: "The headlamp on its blue strap, with the torch module clipped in"
+    },
+    thumb: "assets/img/projects/headlamp-torch/thumb.webp",
+    cover: {
+      src: "assets/img/projects/headlamp-torch/cover-torch.webp",
+      width: 1665, height: 900, ink: "#ffffff",
+      alt: "A render of the detached torch on a dark background: a glowing blue lens in a yellow frame, a dial, a button and a yellow ring around the black body",
+      title: ["Headlamp", "& Torch"],
+      line: "Upwork client project that took me 2 weeks.",
+      marks: "headlamp"
+    },
+
+    breakdown: [
+
+    ],
+
+    gallery: [
+      { group: "Animation", video: "assets/video/headlamp-torch/torch-light.mp4", caption: "The torch turning as its lens lights up", poster: "assets/video/headlamp-torch/torch-light-poster.webp", alt: "Clip: the detached torch turning slowly while its lens goes from dark to blue to bright white", fit: "contain" },
+      { group: "Prototype", src: "assets/img/projects/headlamp-torch/gallery-01-headlamp.webp", caption: "Headlamp with torch", alt: "The headlamp on its blue strap, with the torch module clipped in", fit: "contain" },
+      { group: "Prototype", src: "assets/img/projects/headlamp-torch/gallery-02-front.webp", caption: "Front", alt: "The headlamp from the front: the blue lens, the button and the strap mount", fit: "contain" },
+      { group: "Prototype", src: "assets/img/projects/headlamp-torch/gallery-03-torch.webp", caption: "Detached torch", alt: "The detached torch module held at an angle", fit: "contain" },
+      { group: "Prototype", src: "assets/img/projects/headlamp-torch/gallery-04-torch-side.webp", caption: "Torch side", alt: "The torch module from the side", fit: "contain" },
+      { group: "Prototype", src: "assets/img/projects/headlamp-torch/gallery-05-torch-close.webp", caption: "Lens and button", alt: "A close-up of the torch's lens and button", fit: "contain" },
+      { group: "Prototype", src: "assets/img/projects/headlamp-torch/gallery-06-lens.webp", caption: "Lens and grip", alt: "The lens and the grip texture up close", fit: "contain" },
+      { group: "Prototype", src: "assets/img/projects/headlamp-torch/gallery-07-torch-detail.webp", caption: "Yellow accents", alt: "The torch module with its yellow accents", fit: "contain" },
+      { group: "Prototype", src: "assets/img/projects/headlamp-torch/gallery-08-mechanism.webp", caption: "Detach mechanism", alt: "The underside of the torch, showing the detach mechanism" },
+      { group: "CAD", src: "assets/img/projects/headlamp-torch/gallery-09-cad.webp", caption: "CAD model", alt: "The headlamp and strap modelled in CAD" },
+      { group: "Marketing", src: "assets/img/projects/headlamp-torch/gallery-10-marketing-hero.webp", caption: "Landing page: hero", alt: "The top of a product landing page: the headline 'One light. Two ways to carry it.' beside a close-up of the headlamp", fit: "contain" },
+      { group: "Marketing", src: "assets/img/projects/headlamp-torch/gallery-11-marketing-how.webp", caption: "Landing page: how it works", alt: "A landing page section titled 'Clip in. Clip out.' with three steps beside the headlamp in its strap mount", fit: "contain" },
+      { group: "Marketing", src: "assets/img/projects/headlamp-torch/gallery-12-marketing-details.webp", caption: "Landing page: details", alt: "Four detail cards on a landing page: framed lens, controls under the thumb, yellow accents and textured grip", fit: "contain" }
+    ],
+
+    demo: null,
+    video: null
+  },
+
+  {
     slug: "helix-formula-student",
     title: "Helix Formula Student Bodywork",
     short: "Formula Student",
@@ -1242,6 +1333,18 @@ window.PROJECTS = [
       alt: "The Helix car at Silverstone, with a driver in the cockpit and officials around it"
     },
     thumb: "assets/img/projects/helix-formula-student/thumb.webp",
+    cover: {
+      src: "assets/img/projects/helix-formula-student/gallery-07-render-front.webp",
+      width: 800, height: 457, ink: "#0d0f14",
+      alt: "A render of the Helix car from the front corner in its blue and turquoise livery, number 59, on a grey background",
+      title: [
+        { logo: "assets/img/projects/helix-formula-student/cover-coil.webp", alt: "", width: 360, height: 587, symbol: true, size: 0.9 },
+        { logo: "assets/img/projects/helix-formula-student/cover-wordmark.svg", alt: "Helix", width: 1224, height: 306, tint: true },
+        "Formula Student"
+      ],
+      line: "Bodywork, livery and vinyl wrap for NMBU’s first Formula Student car",
+      marks: "race-car"
+    },
 
     breakdown: [
       {
@@ -1265,7 +1368,7 @@ window.PROJECTS = [
     ],
 
     gallery: [
-      { group: "Build and wrap", video: "assets/video/helix-formula-student/build-and-wrap.mp4", caption: "Building, wrapping and racing", poster: "assets/video/helix-formula-student/build-and-wrap-poster.webp", alt: "Clip: making the bodywork, applying the vinyl wrap and sponsor stickers, the finished car, and the team at Silverstone" },
+      { group: "Build and wrap", video: "assets/video/helix-formula-student/build-and-wrap.mp4", sound: true, caption: "Building, wrapping and racing", poster: "assets/video/helix-formula-student/build-and-wrap-poster.webp", alt: "Clip: making the bodywork, applying the vinyl wrap and sponsor stickers, the finished car, and the team at Silverstone" },
       { group: "Silverstone", src: "assets/img/projects/helix-formula-student/gallery-01-silverstone.webp", caption: "At Silverstone", alt: "The car at Silverstone, a driver in a green suit in the cockpit and officials around it" },
       { group: "Silverstone", src: "assets/img/projects/helix-formula-student/gallery-02-team.webp", caption: "The Helix team", alt: "The Helix team posing with the car" },
       { group: "Silverstone", src: "assets/img/projects/helix-formula-student/gallery-03-in-the-pits.webp", caption: "In the pit lane", alt: "The car in the pit lane at Silverstone", fit: "contain" },
@@ -1324,6 +1427,18 @@ window.PROJECTS = [
       alt: "Three lit lamps side by side: a white twisted lamp, a pink wavy lamp and a white lamp of tall wavy ribs"
     },
     thumb: "assets/img/projects/snostjerne-lamps/thumb.webp",
+    cover: {
+      src: "assets/img/projects/snostjerne-lamps/cover-lamps.webp",
+      width: 1248, height: 675, ink: "#ffffff", beside: true, serif: true, shade: true,
+      alt: "Three wavy Snøstjerne lamps in pale yellow, pink and lilac on three-legged bases, on a table in sunlight",
+      title: [
+        { logo: "assets/img/projects/snostjerne-lamps/cover-star.webp", alt: "", width: 360, height: 531, symbol: true, size: 0.85 },
+        { logo: "assets/img/projects/snostjerne-lamps/cover-wordmark.webp", alt: "Snøstjerne", width: 1200, height: 230, tint: true },
+        "Lamps"
+      ],
+      line: "Lamps I design, 3D-print and sell in my own web shop",
+      marks: "lamps"
+    },
 
     /* The turntable. Shoot one full turn of the lamp on a turntable, a photo
        every 15 degrees, same exposure and framing, and drop them in as
@@ -1465,6 +1580,14 @@ window.PROJECTS = [
       alt: "The surf-style electric skateboard on a stone ledge, with its electronics box underneath"
     },
     thumb: "assets/img/projects/electric-skateboard/thumb-wide.webp",
+    cover: {
+      src: "assets/img/projects/electric-skateboard/cover-skis.webp",
+      width: 1680, height: 909, ink: "#14151a",
+      alt: "The electric skateboard cut out on a pale grey background, with a red and a dark blue 3D-printed snow ski fitted around its front wheels",
+      title: ["Electric", "Skateboard"],
+      line: "A surf-style board with its own 3D-printed electronics box, and skis for the snow",
+      marks: "skateboard"
+    },
 
     breakdown: [
       {
@@ -2190,64 +2313,6 @@ window.PROJECTS = [
     video: null
   },
 
-  {
-    slug: "headlamp-torch",
-    title: "Headlamp and Detachable Torch",
-    short: "Headlamp & Torch",
-    category: "Physical products",
-    year: "2026",
-    tagline: "Upwork client project that took me 2 weeks.",
-    summary: "A client project through Upwork: a headlamp with a detachable torch module, one light that serves two use cases. I developed the mechanical concept and form in CAD, focusing on how the detach mechanism, ergonomics and manufacturability would work in a real product.",
-
-    role: "Freelance product designer (Upwork client)",
-    contributions: [
-      "The mechanical concept and the detach mechanism",
-      "Form and ergonomics in CAD",
-      "Designed with manufacturability in mind",
-      "Product renders"
-    ],
-    platform: "Client project (Upwork)",
-    teamSize: "Solo",
-    length: "About 2 weeks",
-    engine: "Fusion 360",
-    tools: ["Blender", "DaVinci Resolve"],
-
-    links: [
-      { label: "On ArtStation", url: "https://www.artstation.com/artwork/BXQZGl" },
-      { label: "Marketing page", url: "headlamp-torch/marketing.html" }
-    ],
-
-    hero: {
-      type: "image",
-      src: "assets/img/projects/headlamp-torch/hero.webp",
-      poster: "assets/img/projects/headlamp-torch/hero.webp",
-      alt: "The headlamp on its blue strap, with the torch module clipped in"
-    },
-    thumb: "assets/img/projects/headlamp-torch/thumb.webp",
-
-    breakdown: [
-
-    ],
-
-    gallery: [
-      { group: "Animation", video: "assets/video/headlamp-torch/torch-light.mp4", caption: "The torch turning as its lens lights up", poster: "assets/video/headlamp-torch/torch-light-poster.webp", alt: "Clip: the detached torch turning slowly while its lens goes from dark to blue to bright white", fit: "contain" },
-      { group: "Prototype", src: "assets/img/projects/headlamp-torch/gallery-01-headlamp.webp", caption: "Headlamp with torch", alt: "The headlamp on its blue strap, with the torch module clipped in", fit: "contain" },
-      { group: "Prototype", src: "assets/img/projects/headlamp-torch/gallery-02-front.webp", caption: "Front", alt: "The headlamp from the front: the blue lens, the button and the strap mount", fit: "contain" },
-      { group: "Prototype", src: "assets/img/projects/headlamp-torch/gallery-03-torch.webp", caption: "Detached torch", alt: "The detached torch module held at an angle", fit: "contain" },
-      { group: "Prototype", src: "assets/img/projects/headlamp-torch/gallery-04-torch-side.webp", caption: "Torch side", alt: "The torch module from the side", fit: "contain" },
-      { group: "Prototype", src: "assets/img/projects/headlamp-torch/gallery-05-torch-close.webp", caption: "Lens and button", alt: "A close-up of the torch's lens and button", fit: "contain" },
-      { group: "Prototype", src: "assets/img/projects/headlamp-torch/gallery-06-lens.webp", caption: "Lens and grip", alt: "The lens and the grip texture up close", fit: "contain" },
-      { group: "Prototype", src: "assets/img/projects/headlamp-torch/gallery-07-torch-detail.webp", caption: "Yellow accents", alt: "The torch module with its yellow accents", fit: "contain" },
-      { group: "Prototype", src: "assets/img/projects/headlamp-torch/gallery-08-mechanism.webp", caption: "Detach mechanism", alt: "The underside of the torch, showing the detach mechanism" },
-      { group: "CAD", src: "assets/img/projects/headlamp-torch/gallery-09-cad.webp", caption: "CAD model", alt: "The headlamp and strap modelled in CAD" },
-      { group: "Marketing", src: "assets/img/projects/headlamp-torch/gallery-10-marketing-hero.webp", caption: "Landing page: hero", alt: "The top of a product landing page: the headline 'One light. Two ways to carry it.' beside a close-up of the headlamp", fit: "contain" },
-      { group: "Marketing", src: "assets/img/projects/headlamp-torch/gallery-11-marketing-how.webp", caption: "Landing page: how it works", alt: "A landing page section titled 'Clip in. Clip out.' with three steps beside the headlamp in its strap mount", fit: "contain" },
-      { group: "Marketing", src: "assets/img/projects/headlamp-torch/gallery-12-marketing-details.webp", caption: "Landing page: details", alt: "Four detail cards on a landing page: framed lens, controls under the thumb, yellow accents and textured grip", fit: "contain" }
-    ],
-
-    demo: null,
-    video: null
-  },
   {
     slug: "nordlys-midi-controller",
     hidden: true,   /* draft: off the site for visitors until it is ready; delete this line to publish */

@@ -479,42 +479,65 @@
      assets/js/cubois-escape.js looks for; the script is injected after the page
      is built so it only ever loads on this one page. */
   function gameFigure() {
+    function ic(d, extra) { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (extra || "") + '<path d="' + d + '"/></svg>'; }
+    function stat(label, attr, v) { return '<span><span>' + label + '</span> <span ' + attr + '>' + v + '</span></span>'; }
+    function field(label, attr) { return '<div><dt>' + label + '</dt><dd ' + attr + '>0 m</dd></div>'; }
+    function nav(attr, label, d) { return '<button type="button" class="bl__nav" ' + attr + ' aria-label="' + label + '" title="' + label + '">' + ic(d) + '</button>'; }
+    var cube = "M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9";
     return (
-"<figure class=\"sim sim--page\" data-sim>" +
-/* The game screen: 16:9, with the readout, the buttons and the shop drawn
-   over the canvas as an in-game HUD. */
-"<div class=\"sim__screen\">" +
-"<canvas class=\"sim__canvas\" width=\"640\" height=\"640\" tabindex=\"0\"" +
-"role=\"img\" aria-label=\"A small 3D level drawn as in a Blender viewport: a cube at rest on a pad, terrain blocks and spinning coins. Drag to pull back a sling and release to launch the cube. With focus: arrow keys orbit the camera, space jumps, R resets.\"></canvas>" +
-"<div class=\"sim__controls\">" +
-"<button type=\"button\" class=\"sim__btn\" data-sim-reset>Reset cube <kbd>R</kbd></button>" +
-"<button type=\"button\" class=\"sim__btn\" data-sim-jump>Jump <kbd>Space</kbd></button>" +
-"<span class=\"sim__orbit\" role=\"group\" aria-label=\"Camera\">" +
-"<button type=\"button\" class=\"sim__btn sim__btn--icon\" data-sim-orbit=\"-1\" aria-label=\"Orbit left\" title=\"Orbit left\">&#8630;</button>" +
-"<button type=\"button\" class=\"sim__btn sim__btn--icon\" data-sim-orbit=\"1\" aria-label=\"Orbit right\" title=\"Orbit right\">&#8631;</button>" +
-"<button type=\"button\" class=\"sim__btn sim__btn--icon\" data-sim-tilt=\"1\" aria-label=\"Tilt up\" title=\"Tilt up\">&#8593;</button>" +
-"<button type=\"button\" class=\"sim__btn sim__btn--icon\" data-sim-tilt=\"-1\" aria-label=\"Tilt down\" title=\"Tilt down\">&#8595;</button>" +
-"</span>" +
-"<button type=\"button\" class=\"sim__btn sim__btn--icon sim__btn--mute\" data-sim-mute aria-pressed=\"false\" aria-label=\"Mute sound\" title=\"Mute sound (M)\">" +
-"<svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\">" +
-"<path d=\"M4 9h4l5-4v14l-5-4H4z\" fill=\"currentColor\" stroke-width=\"1.5\"/>" +
-"<path class=\"sim__snd-on\" d=\"M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12\"/>" +
-"<path class=\"sim__snd-off\" d=\"M16.5 9.5l5 5m0-5l-5 5\"/>" +
-"</svg></button>" +
-"<button type=\"button\" class=\"sim__btn sim__btn--shop\" data-sim-shop-toggle aria-expanded=\"false\">Shop</button>" +
-"</div>" +
-"<figcaption class=\"sim__readout\">" +
-"<span><span class=\"t-label\">FPS</span> <span class=\"t-data\" data-sim-ms>—</span></span>" +
-"<span><span class=\"t-label\">Level</span> <span class=\"t-data\" data-sim-level>1</span></span>" +
-"<span><span class=\"t-label\">Coins</span> <span class=\"t-data\" data-sim-coins>0 / 6</span></span>" +
-"<span><span class=\"t-label\">Shots</span> <span class=\"t-data\" data-sim-shots>0</span></span>" +
-"<span><span class=\"t-label\">Speed</span> <span class=\"t-data\" data-sim-v>0.0 m/s</span></span>" +
-"<span class=\"sim__wallet\"><span class=\"t-label\">Wallet</span> <span class=\"t-data\"><span class=\"shop__coin\" aria-hidden=\"true\"></span> <span data-sim-wallet>0</span></span></span>" +
-"</figcaption>" +
-"<div class=\"shop\" data-sim-shop hidden></div>" +
-"</div>" +
-"<p class=\"sim__hint\">Pull to sling · tap or Space to jump · one extra jump and sling in the air · right-drag or arrows to orbit · M mutes · coins buy things in the shop.</p>" +
-"</figure>"
+/* Laid out like Blender's window: a top bar, the 3D viewport with its tool
+   shelf and axis gizmo, an outliner and a properties editor (the shop) on the
+   right, and a status bar with the controls. Nothing in it is for show: every
+   button works and every figure is live. */
+'<figure class="sim sim--page" data-sim><div class="bl">' +
+  '<div class="bl__top">' +
+    '<span class="bl__app">' + ic(cube) + '<b>Cuboi’s Escape</b></span>' +
+    '<span class="bl__tabs" data-sim-tabs aria-hidden="true"></span>' +
+    '<span class="bl__wallet" title="Wallet"><span class="shop__coin" aria-hidden="true"></span><span class="bl__sr">Wallet: </span><span data-sim-wallet>0</span></span>' +
+    '<button type="button" class="bl__btn sim__btn--mute" data-sim-mute aria-pressed="false" aria-label="Mute sound" title="Mute sound (M)">' +
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke-width="1.5"/>' +
+      '<path class="sim__snd-on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>' +
+      '<path class="sim__snd-off" d="M16.5 9.5l5 5m0-5l-5 5"/></svg></button>' +
+    '<button type="button" class="bl__btn bl__btn--shop" data-sim-shop-toggle aria-expanded="false">Shop</button>' +
+  '</div>' +
+  '<div class="sim__screen">' +
+    '<canvas class="sim__canvas" width="640" height="640" tabindex="0" ' +
+      'role="img" aria-label="A small 3D level drawn as in a Blender viewport: a cube at rest on a pad, terrain blocks and spinning coins. Drag to pull back a sling and release to launch the cube. With focus: arrow keys orbit the camera, space jumps, R resets."></canvas>' +
+    '<div class="bl__tools" role="group" aria-label="Tools">' +
+      '<button type="button" class="bl__tool" data-sim-jump aria-label="Jump" title="Jump (Space)">' + ic("M12 15V4M7 9l5-5 5 5M5 20h14") + '</button>' +
+      '<button type="button" class="bl__tool" data-sim-reset aria-label="Reset cube" title="Reset cube (R)">' + ic("M4 5v5h5M4.6 10A8 8 0 1 1 4 14") + '</button>' +
+    '</div>' +
+    '<div class="bl__info">' +
+      '<b>User Perspective</b>' +
+      '<b>Level <span data-sim-level>1</span> | Cuboi</b>' +
+      '<div class="bl__stats">' +
+        stat("Coins", "data-sim-coins", "0 / 6") + stat("Shots", "data-sim-shots", "0") +
+        stat("Speed", "data-sim-v", "0.0 m/s") + stat("FPS", "data-sim-ms", "—") +
+      '</div>' +
+    '</div>' +
+    '<div class="bl__view" role="group" aria-label="Camera">' +
+      '<canvas class="bl__gizmo" data-sim-gizmo width="160" height="160" aria-hidden="true" title="Drag to orbit, click an axis to look along it"></canvas>' +
+      nav('data-sim-orbit="-1"', "Orbit left", "M9 6l-6 6 6 6M3 12h18") + nav('data-sim-orbit="1"', "Orbit right", "M15 6l6 6-6 6M21 12H3") +
+      nav('data-sim-tilt="1"', "Tilt up", "M6 9l6-6 6 6M12 3v18") + nav('data-sim-tilt="-1"', "Tilt down", "M6 15l6 6 6-6M12 21V3") +
+    '</div>' +
+  '</div>' +
+  '<div class="bl__side">' +
+    '<div class="bl__outliner">' +
+      '<div class="bl__row">' + ic("M4 5h16v4H4zM6 9v10h12V9M10 13h4") + '<span>Scene Collection</span></div>' +
+      '<div class="bl__row bl__row--in is-on">' + ic(cube) + '<span>Cuboi</span><i data-sim-state>Ready</i></div>' +
+      '<div class="bl__row bl__row--in bl__row--coin">' + ic("M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM12 8v8") + '<span>Coins</span><i data-sim-coins2>0 / 6</i></div>' +
+      '<div class="bl__row bl__row--in bl__row--gem" data-sim-gemrow hidden>' + ic("M12 3l7 9-7 9-7-9zM5 12h14") + '<span>Gem</span><i data-sim-gem>+5</i></div>' +
+    '</div>' +
+    '<div class="bl__props">' +
+      '<details class="bl__panel bl__panel--xyz" open><summary>Transform</summary><dl>' +
+        field("Location X", "data-sim-x") + field("Y", "data-sim-y") + field("Z", "data-sim-z") +
+      '</dl></details>' +
+      '<div class="shop" data-sim-shop hidden></div>' +
+    '</div>' +
+  '</div>' +
+  '<p class="sim__hint bl__status"><span><b>Drag</b> Sling</span><span class="bl__keys"><b>Space</b> Jump</span><span><b>Tap</b> Jump in the air</span><span class="bl__keys"><b>Right-drag</b> Orbit</span><span class="bl__keys"><b>R</b> Reset</span><span class="bl__keys"><b>M</b> Mute</span><span>One extra jump and sling per flight</span></p>' +
+'</div></figure>'
     );
   }
   function loadGame(p) {
@@ -1293,6 +1316,113 @@
     );
   }
 
+  /* Optional `cover` on a project: a title card in place of the plain headline.
+     Its number in the category, a row of small silhouettes, a product picture
+     and a large title that runs over the picture's edge.
+       cover: { src, alt, width, height, title: [...], line, marks, ink, ground }
+     `ink` is the title colour where it lies on the picture; past the edge it is
+     the page's own text colour. `ground` is the colour of a picture's plain
+     background, continued under it on phones; strip: true also continues it to
+     the right, when the picture has no empty space there for the title.
+     beside: true keeps the title clear of the picture, except on phones;
+     serif: true sets its words in a serif, to go with a serif logo; and
+     shade: true darkens the picture's bottom edge on phones, where the
+     title crosses it.
+     A title line is text, or { logo, alt, width, height } for a picture in its
+     own colours, or the same with tint: true for one coloured like the text. */
+  var COVER_MARKS = {
+    /* The cutting tool standing on its end, once per blade type. */
+    "cutting-tool": { box: "0 0 40 120", ratio: "25 / 120",
+      body: "M13 40h14l1.5 5h1.5c3 12 5 26 5 42v19c0 8-5 12-15 12S5 114 5 106V87c0-16 2-30 5-42h1.5zM14.5 28h11l1.5 10.5H13z",
+      each: [
+        ["#1f7a5c", "M17 27V10l6-8v25z"],                      /* straight knife */
+        ["#c4262e", "M15.5 27V3h9v24z"],                       /* flat file */
+        ["#2f6fd6", "M17 27C13 18 15 8 25 2c-3 8 0 16-2 25z"], /* curved knife */
+        ["#e0559f", "M18 27l2-26 2 26z"]                       /* needle */
+      ] },
+    /* The scooter upright with its platforms out, in the rendered colours. */
+    "scooter": { box: "0 0 128 120", ratio: "128 / 120", rule: "evenodd",
+      body: "M50 17C50 7 56 2 64 2s14 5 14 15zM49 20h30v35H49zM57 26c0-2 1-3 3-3h8c2 0 3 1 3 3v22c0 2-1 3-3 3h-8c-2 0-3-1-3-3zM61 27v20h6V27zM46 57v12H33c-3 3-7 4-12 4H12C5 73 1 70 1 64s4-9 11-9h9c5 0 9 0 12 2zM12 59c-4 0-6 2-6 5s2 5 6 5h2V59zM17 67l3.5 -7l3.5 7zM23 60h7l-3.5 7zM29 67l3.5 -7l3.5 7zM35 60h7l-3.5 7zM47.5 57h33v12h-33zM82 57v12h13c3 3 7 4 12 4h9c7 0 11-3 11-9s-4-9-11-9h-9c-5 0-9 0-12 2zM116 59c4 0 6 2 6 5s-2 5-6 5h-2V59zM86 67l3.5 -7l3.5 7zM92 60h7l-3.5 7zM98 67l3.5 -7l3.5 7zM104 60h7l-3.5 7zM53 72h22l2 12H51zM50 86h28c8 3 12 8 12 15 0 11-10 17-26 17s-26-6-26-17c0-7 4-12 12-15zM43.4 97a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM52.4 95a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM61.4 94a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM70.4 95a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM79.4 97a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM47.4 106a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM56.9 105a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM65.9 105a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0zM75.4 106a2.6 2.6 0 1 0 5.2 0a2.6 2.6 0 1 0 -5.2 0z",
+      each: [["#7cc400", ""], ["#b3202a", ""], ["#2436c9", ""], ["#a3b3a4", ""]] },
+    /* Four of the shades: wave, twist, tiered, and the lantern without legs. */
+    "lamps": (function () {
+      var legs = '<path d="M29 85h32c0 6-5 10-10 11H39c-5-1-10-5-10-11zM33 93l8 3-13 22-6-3zM57 93l-8 3 13 22 6-3z"/>';
+      function ribs(d) { return '<path d="' + d + '" fill="none" style="stroke:var(--bg)" stroke-width="2"/>'; }
+      return { box: "0 0 90 120", ratio: "90 / 120", body: "", each: [
+        ["#e3b93f", '<path d="M19 4h52c8 8 8 16 3 25 7 8 7 17 0 26 5 9 4 18-5 27H21c-9-9-10-18-5-27-7-9-7-18 0-26-5-9-5-17 3-25z"/>' +
+          ribs("M33 4c-5 9-5 17-2 25-4 9-4 18 0 26-3 9-3 18 3 27M45 4v78M57 4c5 9 5 17 2 25 4 9 4 18 0 26 3 9 3 18-3 27") + legs],
+        ["#e5809b", '<path d="M25 6h40c12 13 18 24 18 38S77 70 67 82H23C13 70 7 58 7 44S13 19 25 6z"/>' +
+          ribs("M38 6C22 26 22 56 46 82M52 6C42 30 46 58 62 82M26 10C10 34 12 62 30 82M64 8c-4 24 0 46 10 62") + legs],
+        ["#8f7bd8", '<path d="M31 6h28c6 6 6 12 1 18 13 4 17 13 10 22 16 7 19 25 5 36H15C1 71 4 53 20 46c-7-9-3-18 10-22-5-6-5-12 1-18z"/>' +
+          ribs("M28 24.5h34M18 46.5h54") + legs],
+        ["#b98a5a", '<path d="M25 18h40c11 13 17 26 15 44-2 21-9 41-19 56H31C18 102 12 83 10 62 8 44 15 31 25 18z"/>' +
+          ribs("M15 33c10-4 12 12 20 12s9-14 18-13 11 14 24 6M14 84c12-5 16 14 27 15s16-12 30-9")]
+      ] };
+    })(),
+    /* The two concept sketches, then the car as it was built. */
+    "race-car": (function () {
+      function wheel(x) { return '<circle cx="' + x + '" cy="76" r="20.5" style="stroke:var(--bg)" stroke-width="5"/><circle cx="' + x + '" cy="76" r="8" style="fill:var(--bg)"/><circle cx="' + x + '" cy="76" r="3"/>'; }
+      function hoop(d) { return '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>'; }
+      var sketch = hoop("M18 60L50 14h7l5 42") + '<circle cx="80" cy="38" r="10"/><path d="M30 54c20-4 30 2 46 0 14-2 20-8 36-8 30 0 60 12 75 24 2 6-2 12-8 13H40z"/>' + wheel(34) + wheel(134);
+      var built = hoop("M118 54l7-46h6l32 60M128 34l20 34") + '<path d="M4 49l74-9 8 15h32l4-9h10l12 38H14L4 70z"/>' + wheel(72) + wheel(164);
+      return { box: "0 0 190 100", ratio: "190 / 100", height: 0.68, body: "", each: [["#14b899", sketch], ["#4a6fe8", sketch], ["#5546e6", built]] };
+    })(),
+    /* The board, the board on its snow skis, and the Gnome with post and seat. */
+    "skateboard": (function () {
+      function wheel(x) { return '<circle cx="' + x + '" cy="103" r="15"/><circle cx="' + x + '" cy="103" r="5.5" style="fill:var(--bg)"/>'; }
+      var deck = '<path d="M3 62c14 8 26 10 42 10h92c18 0 30-2 45-7 4-1 6 4 2 6-14 7-28 10-47 10H45C27 81 14 77 1 68c-3-3-1-8 2-6z"/>' +
+        '<path d="M66 84h54l-5 11H71zM36 80h14l-3 14h-8zM138 80h14l-3 14h-8z"/>';
+      var ski = '<path d="M139 84h12l3 8c8 4 10 10 12 15 8 3 14 0 20-7l4 3c-6 12-14 16-24 16h-38c-8 0-14-4-17-11l4-2c4 4 8 5 12 3 0-8 4-14 10-17z"/><circle cx="145" cy="102" r="6.5" style="fill:var(--bg)"/>';
+      var gnome = '<path d="M147 72L133 14l6-2 15 60zM124 8c8-5 18-5 25 0l-2 6c-7-3-14-3-21 0zM73 72V42h7v30zM52 32c12-5 34-5 46 0 4 3 2 10-3 10H56c-6 0-8-7-4-10zM60 66h33v8H60z"/>';
+      return { box: "0 0 190 120", ratio: "190 / 120", height: 0.82, body: "", each: [
+        ["#e08a2e", deck + wheel(43) + wheel(145)],
+        ["#d3222a", deck + wheel(43) + ski],
+        ["#3f63d8", gnome + deck + wheel(43) + wheel(145)]
+      ] };
+    })(),
+    /* Worn on the strap, unclipped from it, and held as a torch. */
+    "headlamp": (function () {
+      var torch = '<path d="M12 70h18c4 0 6 2 6 6v18c0 4-2 6-6 6H12c-4 0-6-2-6-6V76c0-4 2-6 6-6zM13 75c-1 0-2 1-2 2v16c0 1 1 2 2 2h16c1 0 2-1 2-2V77c0-1-1-2-2-2zM39 75h48v20H39zM45 85a4 4 0 1 0 8 0a4 4 0 1 0-8 0zM58 85a3 3 0 1 0 6 0a3 3 0 1 0-6 0zM90 75h10c3 0 5 2 5 5v10c0 3-2 5-5 5H90z"/>';
+      var strap = '<g fill="none" stroke="currentColor" stroke-width="6"><path d="M15 67C15 36 105 36 105 72"/><path d="M60 68C50-8 86-14 86 46"/></g>';
+      return { box: "0 0 112 120", ratio: "112 / 120", rule: "evenodd", body: "", each: [
+        ["#2f6fd6", strap + torch],
+        ["#d9b800", strap + '<path d="M42 66h38v8H42z"/><g transform="translate(0 19)">' + torch + "</g>"],
+        ["#1fa8e8", '<g transform="rotate(50 56 60) translate(1 -25)">' + torch + "</g>"]
+      ] };
+    })()
+  };
+  function coverMarks(m) {
+    if (!m) return "";
+    return '<div class="cover__marks" aria-hidden="true">' + m.each.map(function (e) {
+      return '<svg viewBox="' + m.box + '" preserveAspectRatio="none" style="color:' + e[0] + ";aspect-ratio:" + m.ratio + (m.height ? ";--h:" + m.height : "") + '" fill="' + e[0] + '" fill-rule="' + (m.rule || "nonzero") + '">' + (e[1].charAt(0) === "<" ? e[1] : '<path d="' + m.body + e[1] + '"/>') + "</svg>";
+    }).join("") + "</div>";
+  }
+  function coverTitleLine(t) {
+    if (!t.logo) return "<span>" + esc(t) + "</span>";
+    if (t.tint) {
+      var mask = "url(&quot;" + esc(url(t.logo)) + "&quot;) 0 0 / 100% 100% no-repeat";
+      return '<span class="cover__logo cover__logo--tint" role="img" aria-label="' + esc(t.alt) + '" style="aspect-ratio:' + t.width + " / " + t.height +
+        ";-webkit-mask:" + mask + ";mask:" + mask + '"></span>';
+    }
+    return '<img class="' + (t.symbol ? "cover__symbol" : "cover__logo") + '"' + (t.size ? ' style="width:' + t.size + 'em"' : "") +
+      ' src="' + esc(url(t.logo)) + '" alt="' + esc(t.alt) + '" width="' + t.width + '" height="' + t.height + '" decoding="async">';
+  }
+  function coverHtml(p) {
+    var c = p.cover;
+    var n = PROJECTS.filter(function (q) { return q.category === p.category; }).indexOf(p) + 1;
+    return (
+      '<div class="cover' + (c.beside ? " cover--beside" : "") + (c.serif ? " cover--serif" : "") + (c.shade ? " cover--shade" : "") + '" style="--ink:' + esc(c.ink) + '">' +
+        coverMarks(COVER_MARKS[c.marks]) +
+        '<span class="cover__num" aria-hidden="true">' + (n < 10 ? "0" : "") + n + "/</span>" +
+        '<div class="cover__pic' + (c.strip ? " cover__pic--strip" : "") + '"' + (c.ground ? ' style="background:' + esc(c.ground) + '"' : "") + ">" +
+          '<img src="' + esc(url(c.src)) + '" alt="' + esc(plain(c.alt)) + '" width="' + c.width + '" height="' + c.height + '" fetchpriority="high" decoding="async">' +
+        "</div>" +
+        '<h1 class="cover__title">' + c.title.map(coverTitleLine).join(" ") + "</h1>" +
+        '<p class="cover__line">' + esc(plain(c.line)) + "</p>" +
+      "</div>"
+    );
+  }
+
   function buildProjectPage() {
     var mount = document.querySelector("[data-project]");
     if (!mount) return;
@@ -1325,8 +1455,10 @@
           '<span class="phero__year t-data">' + (keep(p.year) ? val(p.year) : "") + "</span>" +
         "</div>" +
 
-        '<h1 class="t-h1">' + esc(p.title) + "</h1>" +
-        (plain(p.tagline) ? '<p class="t-lead phero__tagline">' + esc(plain(p.tagline)) + "</p>" : "") +
+        (p.cover
+          ? coverHtml(p)
+          : '<h1 class="t-h1">' + esc(p.title) + "</h1>" +
+            (plain(p.tagline) ? '<p class="t-lead phero__tagline">' + esc(plain(p.tagline)) + "</p>" : "")) +
         heroLinks(p) +
         (demoTop(p)
           ? '<div class="phero__media phero__media--demo" id="demo">' + demoEmbed(p, true) + "</div>"
