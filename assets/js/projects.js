@@ -103,7 +103,7 @@ window.CATEGORIES = [
   "Technical art",      /* shaders, Unreal materials, splines, tooling */
   "Dev projects",
   "Physical products",
-  "Simulation",         /* engineering side only: projects filed here with alsoAs */
+  "Simulation",         /* engineering side only: its own projects, and others filed here with alsoAs */
   "Mini web games",     /* small playable things, built for the browser */
   "Comedy",
   "Music"
@@ -872,6 +872,126 @@ window.PROJECTS = [
     ]
   },
 
+  /* The simulation side of the VR project: same build and videos as VR Physics
+     Character, told for the engineering side. Its pictures live in that folder. */
+  {
+    slug: "vr-simulation",
+    title: "VR Simulation",
+    category: "Simulation",
+    year: "TODO",
+    tagline: "A product design studio, shop training with AI staff and a fully physical body, simulated in VR with Unreal Engine.",
+    summary:
+      "A VR simulation in Unreal Engine where everything is done with the hands, with no menus or HUD in the shop. One level is a studio for drawing and handling product designs, one trains working in a shop with ChatGPT-driven staff, and one is an obstacle course that puts the physics-based body to work.",
+
+    role: "TODO",
+    contributions: [
+      "A product design studio where designs can be drawn, built and held in VR",
+      "A shop training simulation: finding goods, working the till and talking to the staff",
+      "Staff driven by ChatGPT, each with their own knowledge, personality, voice and memory",
+      "A physics rig for the player’s body, with hand constraints for gripping and climbing"
+    ],
+    platform: "VR (Oculus)",
+    teamSize: "TODO",
+    length: "TODO",
+    engine: "Unreal Engine",
+    tools: ["Blueprints", "Blender", "Substance 3D", "ChatGPT API"],
+
+    links: [
+      { label: "The VR Physics Character project", url: "vr-physics-character.html" },
+      { label: "The Hypersonic cutting tool", url: "hypersonic-cutting-tool.html" }
+    ],
+
+    hero: {
+      type: "image",
+      src: "assets/img/projects/vr-physics-character/gallery-07-product-design-studio.webp",
+      poster: "assets/img/projects/vr-physics-character/gallery-07-product-design-studio.webp",
+      aspect: "2000 / 1102",
+      alt: "The VR product design studio: a large glowing blue hologram of the cutting tool under the ceiling, a sketch of it on a wall screen, and models of it on a table"
+    },
+    thumb: "assets/img/projects/vr-simulation/thumb.webp",
+
+    breakdown: [
+      {
+        heading: "Product design in VR",
+        body: [
+          "The product design studio is a place to sketch on the wall screens, build, and look at a design at full size or larger. The Hypersonic cutting tool hangs there as a hologram and lies on the table as models that can be picked up and turned in the hand."
+        ]
+      },
+      {
+        heading: "Drawing",
+        body: [
+          "The pens are objects the player picks up and holds, with a hand pose made to fit the grip. They draw on the wall screens, on top of a sketch or on a blank board, and directly on a 3D model held in the other hand.",
+
+          "Drawing starts from a physics hit. The marker’s Blueprint checks that the contact point is inside a sphere around the tip, so only the tip draws, then runs a short line trace through the surface to find the exact spot. The force of the hit sets the brush size, so pressing harder gives a thicker line.",
+
+          "The Brush Component turns those hits into strokes. The first hit on a surface leaves a single brush mark. As long as the next hit comes within 0.2 seconds and the pen has moved, it draws a line from the last point to the new one, going from the old brush size to the new. That keeps a stroke connected when the pen moves fast. After a longer pause, the stroke ends and a new one starts.",
+
+          "The surface is a component with its own canvas. When the level starts it creates a render target, clears it and feeds it into the surface’s material, so whatever is drawn on the canvas shows up on the object. It can also start with a picture already on it, such as a sketch to draw on top of.",
+
+          "The drawing Blueprints are edited by me, and inspired by other Unreal projects and YouTube tutorials."
+        ]
+      },
+      {
+        heading: "Training for work in a shop",
+        body: [
+          "The shop level is a training simulation. The player picks goods from the shelves, finds products, works the till and talks to the staff, all with hand-based interactions.",
+
+          "The staff are driven by a ChatGPT-based model, and each one is stored with its own knowledge, personality and voice. They remember items bought or asked about earlier, refer back to earlier conversations in the same session, and change how they behave based on the player."
+        ]
+      },
+      {
+        heading: "Simulating the body",
+        body: [
+          "The player’s body is a physics rig with primitives for collision. A ball under the feet drives the walking, with high friction, high angular damping and quick acceleration so it responds like a normal character.",
+
+          "The hands have two constraints. One links them to the whole body, so the body follows when the player climbs. The other keeps the hands from moving the player around unless they are holding something."
+        ]
+      }
+    ],
+
+    gallery: [
+      { group: "Product design", src: "assets/img/projects/vr-physics-character/gallery-08-product-design-hand.webp", caption: "Holding the Hypersonic cutting tool in VR", alt: "A virtual hand holding a white and green model of the cutting tool with BOSCH and HyperSonic lettering, above a wooden table with other models on it" },
+      { group: "Drawing", src: "assets/img/projects/vr-simulation/gallery-01-pen-grip.webp", caption: "The pen and its hand pose in Unreal", alt: "The Unreal viewport with a red pen held in a white robot-like hand, the fingers closed around it, and a wireframe sphere around the pen tip" },
+      { group: "Drawing", src: "assets/img/projects/vr-simulation/gallery-02-pen-grip-below.webp", caption: "The grip from below", alt: "The same red pen and white robot-like hand seen from below, with the thumb and fingers closed around the pen and a wireframe sphere around its tip" },
+      { group: "Drawing", src: "assets/img/projects/vr-physics-character/gallery-04-creating-products.webp", caption: "Drawing on the wall screen and on a model", alt: "Four views from the studio: the wall screens with a sketch of the cutting tool, a hand drawing in red on a screen, the finished tool held in a hand, and a hand drawing on a white model" },
+      { group: "Drawing", fit: "contain", src: "assets/img/projects/vr-simulation/gallery-03-marker-blueprint.webp", caption: "Blueprint for the drawing marker. The pen’s colour is set by adjusting a linear colour variable. That colour sets the primitive data vector for the root mesh and the brush colour for the Brush Component.", alt: "The marker's Blueprint graph in three parts: Grab, Set Colour, and drawing on hit with a line trace" },
+      { group: "Drawing", fit: "contain", src: "assets/img/projects/vr-simulation/gallery-05-brush-blueprint.webp", caption: "Blueprint for the Brush Component. The first hit draws a single brush mark. Hits that follow within 0.2 seconds are joined to the last one with a line.", alt: "The Brush Component's event graph: TryDrawAtHit finds the drawing component on the object that was hit, then draws either one brush mark or a line from the last hit to the new one" },
+      { group: "Drawing", fit: "contain", src: "assets/img/projects/vr-simulation/gallery-04-surface-blueprint.webp", caption: "Blueprint for the drawing surface", alt: "The event graph of BPC_DrawingComponent: on Begin Play it creates a material and a canvas render target, clears the canvas, links the two, and draws a default texture if there is one" },
+      { group: "Physical interaction", src: "assets/img/projects/vr-physics-character/gallery-05-exercise.webp", caption: "Exercise scenario", alt: "Four views from the gym: a bag hanging from the ceiling, and virtual hands holding a dumbbell, a climbing hold and a barbell" },
+      { group: "Physical interaction", src: "assets/img/projects/vr-physics-character/gallery-02-physics-rig.webp", caption: "The physics body", alt: "The character's physics body in Unreal: the mannequin built from collision shapes" },
+      { group: "Levels", src: "assets/img/projects/vr-physics-character/gallery-03-office-blockout.webp", caption: "Block-out and lighting", alt: "Block-out and light placement for the product-design office level" },
+      { group: "Levels", src: "assets/img/projects/vr-physics-character/gallery-06-island.webp", caption: "Island and obstacle course", alt: "The island with the shop, houses and the obstacle course" }
+    ],
+
+    demo: null,
+
+    video: {
+      youtubeId: "hZOvP8AEWc0",
+      hero: true,          /* the video sits where the main picture would be */
+      top: true,           /* and the other videos follow right under it */
+      start: "5:20",
+      poster: "assets/img/projects/vr-physics-character/gallery-08-product-design-hand.webp",
+      title: "Product design in VR",
+      chapters: [
+        { at: "5:20", label: "Product design drawing" },
+        { at: "2:50", label: "Building system" },
+        { at: "0:20", label: "Gym" }
+      ]
+    },
+
+    videos: [
+      { youtubeId: "NgXfwg5_DqY", top: true, poster: "assets/img/projects/vr-physics-character/poster-NgXfwg5_DqY.webp", title: "Shop training with AI employees" },
+      { youtubeId: "IQFIzMdZpx4", top: true, poster: "assets/img/projects/vr-physics-character/poster-IQFIzMdZpx4.webp", title: "Physics-based pawn, obstacles, games and more",
+        chapters: [
+          { at: "0:00", label: "Bow and arrow" },
+          { at: "0:23", label: "Minigolf" },
+          { at: "0:37", label: "Roller coaster" },
+          { at: "1:15", label: "Obstacle course" },
+          { at: "3:00", label: "Discover new islands" }
+        ] }
+    ]
+  },
+
   /* ---------------------------------------------------------------- 06 --- */
   {
     slug: "cubois-escape",
@@ -1622,7 +1742,6 @@ window.PROJECTS = [
       { group: "Electronics box", src: "assets/img/projects/electric-skateboard/gallery-05c-box-cad.webp", caption: "Box CAD model in SolidWorks", alt: "The electronics box rebuilt as a CAD model in SolidWorks, in plain grey: the hatch with two hook latches on the near side, a round port and a screen cutout, mounting lugs with screw holes, and the curved base plate" },
       { group: "Electronics box", src: "assets/img/projects/electric-skateboard/gallery-05d-box-cad-wireframe.webp", caption: "Box CAD model: see-through view", alt: "The same SolidWorks model drawn as see-through outlines, showing the inside of the shell, the hinge knuckles along the far edge of the hatch, the latch levers and their pins, and the screw holes through the base plate" },
       { group: "Concept", src: "assets/img/projects/electric-skateboard/gallery-02-sketchbook-sharp.webp", caption: "Sketchbook plan", alt: "A sketchbook spread planning the board and its electronics box" },
-      { group: "Concept", src: "assets/img/projects/electric-skateboard/gallery-13-concept-drawing.webp", caption: "Concept drawing", alt: "An ink-style drawing of a skateboard turned upside down, with a rounded ribbed box on the deck, four wheels and the trucks, and short handwritten notes beside it" },
     ],
 
     demo: null,
@@ -1657,6 +1776,14 @@ window.PROJECTS = [
       alt: "Orange and black 3D-printed shelf units on a desk, holding pens, a box and tins"
     },
     thumb: "assets/img/projects/modular-desk-warehouse/thumb-wide.webp",
+    cover: {
+      src: "assets/img/projects/modular-desk-warehouse/cover-racks.webp",
+      width: 1740, height: 940, ground: "#1e1e1e", ink: "#ffffff",
+      alt: "A render of two small warehouse racks joined side by side on a black background, with orange-red slatted shelves and beams and black uprights",
+      title: ["Modular", "Desk", "Warehouse"],
+      line: "3D-printed warehouse racking for a messy desk, made to stack and extend",
+      marks: "racks"
+    },
 
     breakdown: [
       {
@@ -1713,6 +1840,14 @@ window.PROJECTS = [
       alt: "A render of the white shaver stand against a purple background: a tall slotted holder for the shaver, a cone-shaped cup, a small cup and a tray on a rounded base"
     },
     thumb: "assets/img/projects/shaver-stand/thumb.webp",
+    cover: {
+      src: "assets/img/projects/shaver-stand/cover-green.webp",
+      width: 1650, height: 892, ink: "#14151a",
+      alt: "A render of the shaver stand in mint green on a pink background: a tall split holder, a large cone-shaped cup, a small cup and a tray on a rounded base",
+      title: ["Shaver", "Stand"],
+      line: "A 3D-printed home for a OneBlade, a shaver and two razors",
+      marks: "shaver-stand"
+    },
 
     breakdown: [
       {

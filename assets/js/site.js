@@ -842,7 +842,8 @@
   }
   function videoEmbed(v) {
     return (
-      '<div class="embed" data-embed="youtube" data-id="' + esc(v.youtubeId) + '">' +
+      '<div class="embed" data-embed="youtube" data-id="' + esc(v.youtubeId) + '"' +
+        (v.start ? ' data-start="' + toSeconds(v.start) + '"' : "") + ">" +
         posterOpen(true, "Play the video") +
           '<img src="' + esc(url(v.poster)) + '" alt="" fetchpriority="high" decoding="async">' +
           '<span class="embed__scrim"><span class="embed__button"><span class="embed__play" aria-hidden="true"></span>Play video</span>' +
@@ -872,7 +873,8 @@
     return (
       '<section class="section" id="' + esc(sectionId || "video") + '">' +
         '<h2 class="t-h2">' + val(v.title || "Watch it in motion") + "</h2>" +
-        '<div class="embed" data-embed="youtube" data-id="' + esc(ready ? v.youtubeId : "") + '">' +
+        '<div class="embed" data-embed="youtube" data-id="' + esc(ready ? v.youtubeId : "") + '"' +
+          (v.start ? ' data-start="' + toSeconds(v.start) + '"' : "") + ">" +   /* start: "5:20" plays from there */
           posterOpen(ready, "Play the video") +
             '<img src="' + esc(url(v.poster)) + '" alt="" loading="lazy" decoding="async">' +
             '<span class="embed__scrim">' +
@@ -1380,6 +1382,33 @@
         ["#3f63d8", gnome + deck + wheel(43) + wheel(145)]
       ] };
     })(),
+    /* One rack, two joined side by side, and one extended upwards. */
+    "racks": (function () {
+      /* a rack standing on the floor: uprights, a beam per shelf with its braces */
+      function rack(x, w, top, shelves) {
+        var d = "M" + x + " " + top + "h7V118h-7zM" + (x + w - 7) + " " + top + "h7V118h-7z", r = x + w - 7, l = x + 7;
+        shelves.forEach(function (y) { d += "M" + l + " " + y + "H" + r + "v7H" + l + "zM" + l + " " + (y + 19) + "l12-12h6L" + l + " " + (y + 25) + "zM" + r + " " + (y + 19) + "l-12-12h-6L" + r + " " + (y + 25) + "z"; });
+        return '<path d="' + d + '"/>';
+      }
+      function box(x, y, w, h) { return '<rect x="' + x + '" y="' + (y - h) + '" width="' + w + '" height="' + h + '" rx="1.5" opacity="0.6"/>'; }
+      return { box: "0 0 124 120", ratio: "124 / 120", body: "", each: [
+        ["#f0432a", rack(30, 64, 44, [52, 88]) + box(41, 51, 22, 17) + box(65, 51, 17, 11) + box(44, 87, 32, 15)],
+        ["#e0a800", rack(3, 62, 44, [52, 88]) + rack(58, 62, 44, [66, 94]) + box(14, 51, 34, 20) + box(70, 65, 18, 26) + box(91, 65, 16, 12)],
+        ["#2f86e0", rack(30, 64, 4, [12, 50, 88]) + box(42, 49, 34, 18) + box(44, 87, 16, 14) + box(62, 87, 20, 20)]
+      ] };
+    })(),
+    /* The stand as in the render, in four of its colours. */
+    "shaver-stand": (function () {
+      function part(d) { return '<path d="' + d + '" style="stroke:var(--bg)" stroke-width="13" stroke-linejoin="round"/>'; }
+      function hole(x, y, rx, ry, turn) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" transform="rotate(' + turn + " " + x + " " + y + ')" style="fill:var(--bg)" opacity="0.6"/>'; }
+      var stand =
+        part("M410 560L560 590 950 600 1018 660V722L945 778 905 752V797C860 815 800 815 750 806L412 600z") +                                     /* base */
+        part("M643 84C650 60 690 60 698 80L706 226H718V84C730 34 808 34 826 84L848 190 868 216V690H650z") +                                       /* tall holder */
+        part("M762 345C770 250 1060 260 1068 370V436L1040 446C980 500 975 570 905 625L800 662C775 655 768 630 766 600z") + hole(914, 352, 128, 56, 8) +   /* large cup */
+        part("M541 385C545 335 703 335 707 385V632L560 560z") + hole(624, 385, 64, 27, 0) +                                                        /* small cup */
+        part("M418 455L446 410 520 398 530 428C590 470 585 610 700 630 706 680 670 712 610 710L414 585z");                                        /* tray */
+      return { box: "398 34 682 786", ratio: "682 / 786", body: "", each: [["#5fc96a", stand], ["#7a6ff0", stand], ["#e673c0", stand], ["#3f93e6", stand]] };
+    })(),
     /* Worn on the strap, unclipped from it, and held as a torch. */
     "headlamp": (function () {
       var torch = '<path d="M12 70h18c4 0 6 2 6 6v18c0 4-2 6-6 6H12c-4 0-6-2-6-6V76c0-4 2-6 6-6zM13 75c-1 0-2 1-2 2v16c0 1 1 2 2 2h16c1 0 2-1 2-2V77c0-1-1-2-2-2zM39 75h48v20H39zM45 85a4 4 0 1 0 8 0a4 4 0 1 0-8 0zM58 85a3 3 0 1 0 6 0a3 3 0 1 0-6 0zM90 75h10c3 0 5 2 5 5v10c0 3-2 5-5 5H90z"/>';
@@ -1463,13 +1492,14 @@
         (demoTop(p)
           ? '<div class="phero__media phero__media--demo" id="demo">' + demoEmbed(p, true) + "</div>"
           : videoHero(p)
-          ? '<div class="phero__media phero__media--demo" id="video">' + videoEmbed(p.video) + "</div>"
+          ? '<div class="phero__media phero__media--demo" id="video">' + videoEmbed(p.video) + "</div>" +
+            (chaptersHtml(p.video) ? '<div class="videos__title">' + chaptersHtml(p.video) + "</div>" : "")
           : '<div class="phero__media' + (p.game ? " phero__media--game" : "") + '"' +
               /* hero: { aspect: "21 / 9" } overrides the standard 16:9 frame */
               (p.hero && p.hero.aspect ? ' style="aspect-ratio:' + esc(p.hero.aspect) + '"' : "") + ">" + heroMedia(p) + "</div>") +
       "</section>" +
 
-      (p.video && p.video.top && !videoHero(p) ? videoSection(p) + topVideosSection(p) : "") +   /* video: { top: true } puts it right under the hero */
+      (p.video && p.video.top ? (videoHero(p) ? "" : videoSection(p)) + topVideosSection(p) : "") +   /* video: { top: true } puts it right under the hero */
 
       gallerySection(p) +   /* pictures first: the quickest way to see what a project is */
       overview(p) +
@@ -1479,7 +1509,7 @@
       compareSection(p) +
       modelSection(p) +
       demoSection(p) +
-      (p.video && (p.video.top || videoHero(p)) ? (videoHero(p) ? topVideosSection(p) : "") : videoSection(p) + topVideosSection(p)) +
+      (p.video && p.video.top ? "" : (videoHero(p) ? "" : videoSection(p)) + topVideosSection(p)) +
       moreVideosSection(p) +
       pager(i);
 
@@ -1795,13 +1825,31 @@
 
   /* --- lazy embeds ------------------------------------------------------- */
 
+  var YT = "https://www.youtube-nocookie.com";
+  function tellPlayer(frame, func, args) {
+    frame.contentWindow.postMessage(JSON.stringify({ event: "command", func: func, args: args, id: 1, channel: "widget" }), YT);
+  }
+
   function initEmbeds() {
+    window.addEventListener("message", function (e) {
+      if (e.origin !== YT) return;
+      Array.prototype.forEach.call(document.querySelectorAll(".embed[data-playing] iframe.embed__frame"), function (f) {
+        if (f.contentWindow === e.source && /"event":"(onReady|initialDelivery|infoDelivery)"/.test(String(e.data))) f.setAttribute("data-ready", "");
+      });
+    });
     document.addEventListener("click", function (e) {
       var chapter = e.target.closest("button.videos__chapter");
       if (chapter) {
-        var host = chapter.closest(".videos__item, .section");
+        var host = chapter.closest(".videos__item, .section, .phero");
         var target = host && host.querySelector('.embed[data-embed="youtube"]');
         if (!target) return;
+        /* Already playing: jump inside the running player. Loading a new one takes seconds. */
+        var running = target.querySelector("iframe.embed__frame");
+        if (running && running.hasAttribute("data-ready")) {
+          tellPlayer(running, "seekTo", [Number(chapter.getAttribute("data-start")), true]);
+          tellPlayer(running, "playVideo", []);
+          return;
+        }
         if (target.hasAttribute("data-playing")) {
           target.innerHTML = target.getAttribute("data-poster-html");
           target.removeAttribute("data-playing");
@@ -1834,9 +1882,13 @@
         if (!id) return;
         frame.src =
           "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) +
-          "?autoplay=1&rel=0&modestbranding=1" +
+          "?autoplay=1&rel=0&modestbranding=1&enablejsapi=1&origin=" + encodeURIComponent(location.origin) +
           (embed.getAttribute("data-start") ? "&start=" + encodeURIComponent(embed.getAttribute("data-start")) : "");
         embed.removeAttribute("data-start");
+        /* Ask the player to report back; its first answer marks it ready for jumps. */
+        frame.addEventListener("load", function () {
+          if (frame.contentWindow) frame.contentWindow.postMessage('{"event":"listening","id":1,"channel":"widget"}', YT);
+        });
         frame.title = "Video player";
         frame.allow =
           "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";

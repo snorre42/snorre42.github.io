@@ -1014,6 +1014,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
   gap: clamp(0.85rem, 2vw, 1.5rem);
   margin-top: clamp(1.75rem, 4vw, 2.75rem);
+  align-items: start;   /* a long caption must not push the picture beside it down */
 }
 
 .gallery__item { display: block; padding: 0; text-align: left; width: 100%; }   /* padding: a photo is a <button>; without this it keeps the browser's own and sits narrower than a clip */
