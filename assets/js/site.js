@@ -1837,11 +1837,15 @@
   function storedTheme() {
     try { var t = localStorage.getItem(THEME_KEY); return t === "dark" || t === "disco" ? t : "light"; } catch (e) { return "light"; }
   }
+  /* The header offers Light and Dark; Disco is a hidden extra, switched on
+     from the Bio page (data-disco-toggle), and switched off there or by
+     picking Light or Dark. */
+  var BASE_KEY = "swl-theme-base";
   function themeSwitch() {
     var cur = storedTheme();
     return (
       '<div class="theme" role="radiogroup" aria-label="Colour theme">' +
-        THEMES.map(function (t) {
+        THEMES.filter(function (t) { return t.id !== "disco"; }).map(function (t) {
           return '<button type="button" class="theme__btn" role="radio" data-theme-set="' + t.id + '"' +
                  ' aria-checked="' + (cur === t.id ? "true" : "false") + '" title="' + t.label + ' theme">' +
                  '<svg viewBox="0 0 16 16" aria-hidden="true">' + t.icon + "</svg>" +
@@ -1850,19 +1854,34 @@
       "</div>"
     );
   }
+  function setTheme(id) {
+    try { localStorage.setItem(THEME_KEY, id); } catch (err) {}
+    document.documentElement.setAttribute("data-theme", id);
+    Array.prototype.forEach.call(document.querySelectorAll("[data-theme-set]"), function (b) {
+      b.setAttribute("aria-checked", b.getAttribute("data-theme-set") === id ? "true" : "false");
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-disco-toggle]"), function (b) {
+      b.setAttribute("aria-pressed", id === "disco" ? "true" : "false");
+      var l = b.querySelector("[data-label]");
+      if (l) l.textContent = id === "disco" ? "Stop the disco" : "Disco mode";
+    });
+    document.dispatchEvent(new CustomEvent("swl-theme", { detail: { theme: id } }));
+  }
   function initTheme() {
-    var box = document.querySelector(".theme");
-    if (!box) return;
-    box.addEventListener("click", function (e) {
+    if (storedTheme() === "disco") setTheme("disco");   /* draw the Bio button pressed */
+    document.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-theme-set]");
-      if (!btn) return;
-      var id = btn.getAttribute("data-theme-set");
-      try { localStorage.setItem(THEME_KEY, id); } catch (err) {}
-      document.documentElement.setAttribute("data-theme", id);
-      Array.prototype.forEach.call(box.querySelectorAll("[data-theme-set]"), function (b) {
-        b.setAttribute("aria-checked", b === btn ? "true" : "false");
-      });
-      document.dispatchEvent(new CustomEvent("swl-theme", { detail: { theme: id } }));
+      if (btn) { setTheme(btn.getAttribute("data-theme-set")); return; }
+      var disco = e.target.closest("[data-disco-toggle]");
+      if (!disco) return;
+      if (storedTheme() === "disco") {
+        var base = "light";
+        try { base = localStorage.getItem(BASE_KEY) === "dark" ? "dark" : "light"; } catch (err) {}
+        setTheme(base);
+      } else {
+        try { localStorage.setItem(BASE_KEY, storedTheme()); } catch (err) {}
+        setTheme("disco");
+      }
     });
   }
 

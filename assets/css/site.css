@@ -1457,11 +1457,7 @@ body[data-lock="true"] { overflow: hidden; }
   transform-origin: 50% 70%;
 }
 
-.mark__letter[data-tone="1"] { color: var(--accent); }
-.mark__letter[data-tone="2"] { color: var(--tone-2); }
-.mark__letter[data-tone="3"] { color: var(--tone-3); }
-.mark__letter[data-tone="4"] { color: var(--tone-4); }
-.mark__letter[data-tone="5"] { color: var(--tone-5); }
+/* The name keeps the text colour; only the Disco theme (further down) colours it. */
 
 .mark__letter.is-pop { animation: mark-pop 0.55s var(--ease-out); }
 
@@ -1933,6 +1929,9 @@ model-viewer.embed__frame { --poster-color: transparent; background: var(--bg-el
 .bio__gravity svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease-out); }
 .bio__gravity[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
 .bio__gravity[aria-pressed="true"] svg { transform: rotate(180deg); }
+.bio__disco[aria-pressed="true"] svg { transform: none; animation: disco-spin 3s linear infinite; }
+@keyframes disco-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .bio__disco[aria-pressed="true"] svg { animation: none; } }
 .bio__hint { font-size: 0.8125rem; line-height: 1.5; color: var(--text-dim); max-width: 24ch; }
 .bio__hint kbd { font-family: var(--mono); font-size: 0.6875rem; padding: 0.05rem 0.3rem; border: 1px solid var(--line); border-radius: 2px; }
 
@@ -1957,7 +1956,7 @@ model-viewer.embed__frame { --poster-color: transparent; background: var(--bg-el
   .bio__portrait { width: 100%; }   /* fill the 6.5rem column; its 8rem minimum spilled past the screen */
   .bio__portrait figcaption { font-size: 0.75rem; line-height: 1.3; }
   .bio__side { grid-template-columns: auto 1fr; align-items: center; }
-  .bio__side .t-label { grid-column: 1 / -1; }
+  .bio__side .t-label, .bio__side .bio__disco { grid-column: 1 / -1; }
   .bio__hint { max-width: none; }
 }
 
