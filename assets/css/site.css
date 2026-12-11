@@ -358,11 +358,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 
 .top__brand {
-  font-family: var(--brand);
-  font-size: 1.25rem;
-  font-weight: 700;
-  font-stretch: 92%;
-  letter-spacing: 0.01em;
+  font-family: var(--display);   /* the headings' face */
+  font-size: 1rem;
+  font-weight: var(--weight-display);
+  font-stretch: var(--width-display);
+  letter-spacing: -0.02em;
   line-height: 1;
   white-space: nowrap;
 }
@@ -1954,6 +1954,7 @@ model-viewer.embed__frame { --poster-color: transparent; background: var(--bg-el
 
 @media (max-width: 720px) {
   .phero.bio { grid-template-columns: minmax(0, 1fr) 6.5rem; align-items: start; }
+  .bio__portrait { width: 100%; }   /* fill the 6.5rem column; its 8rem minimum spilled past the screen */
   .bio__portrait figcaption { font-size: 0.75rem; line-height: 1.3; }
   .bio__side { grid-template-columns: auto 1fr; align-items: center; }
   .bio__side .t-label { grid-column: 1 / -1; }
@@ -2522,7 +2523,7 @@ model-viewer.embed__frame { --poster-color: transparent; background: var(--bg-el
 .track__btn {
   display: flex; align-items: center; justify-content: center; text-align: center;
   min-height: 2.75rem; padding: 0.5rem 1rem;
-  border: 1px solid var(--accent-line); border-radius: 999px;
+  border: 1px solid var(--accent-line); border-radius: 6px;
   color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.95rem;
   position: relative; z-index: 1;
   transition: background-color .15s, color .3s;
@@ -2535,7 +2536,7 @@ model-viewer.embed__frame { --poster-color: transparent; background: var(--bg-el
   position: absolute; z-index: 0;
   top: 0.7rem; bottom: 0.7rem; left: var(--gutter);
   width: calc((100% - 2 * var(--gutter) - 0.6rem) / 2);
-  border-radius: 999px; background: var(--accent);
+  border-radius: 6px; background: var(--accent);
   transform: translateX(calc(var(--i, 0) * (100% + 0.6rem)));
   transition: transform .22s cubic-bezier(.65, 0, .35, 1);
 }
@@ -2545,13 +2546,25 @@ body.track-in .main { animation: track-in .4s cubic-bezier(.2, .7, .2, 1) both; 
 @keyframes track-in { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .track__pill, body.track-in .main { transition: none; animation: none; } }
 @media (max-width: 560px) { .track__btn { font-size: 0.8rem; padding: 0.4rem 0.6rem; } }
-/* The games side is magenta: its button, and the pill when it sits there. */
-:root { --games: #c8178f; --games-soft: rgba(200, 23, 143, 0.10); --games-line: rgba(200, 23, 143, 0.45); }
-:root[data-theme="dark"], :root[data-theme="disco"] { --games: #ff5cc8; --games-soft: rgba(255, 92, 200, 0.14); --games-line: rgba(255, 92, 200, 0.45); }
+/* The switch has its own colours: dark blue for engineering, dark red for
+   games. The filled pill is the deep colour in every theme (white text on it);
+   in dark themes the outlined side's text is a lighter tint so it stays legible. */
+.track {
+  --accent: #0f3a8c; --accent-soft: rgba(15, 58, 140, 0.10); --accent-line: rgba(15, 58, 140, 0.45);
+  --games: #9b1c2e; --games-soft: rgba(155, 28, 46, 0.10); --games-line: rgba(155, 28, 46, 0.45);
+  --eng-fill: #0f3a8c; --games-fill: #9b1c2e; --accent-ink: #ffffff;
+}
+:root[data-theme="dark"] .track, :root[data-theme="disco"] .track {
+  --accent: #8fb0ff; --accent-soft: rgba(143, 176, 255, 0.12); --accent-line: rgba(143, 176, 255, 0.4);
+  --games: #ff8a99; --games-soft: rgba(255, 138, 153, 0.12); --games-line: rgba(255, 138, 153, 0.4);
+  --eng-fill: #1d4fb0; --games-fill: #a8233a;
+}
+.track__btn[aria-current="true"] { color: #ffffff; }
+.track__pill { background: var(--eng-fill); }
 .track__btn--creative { color: var(--games); border-color: var(--games-line); }
 .track__btn--creative:hover { background: var(--games-soft); }
 .track__btn--creative[aria-current="true"] { border-color: var(--games); }
-.track__inner[data-side="creative"] .track__pill { background: var(--games); }
+.track__inner[data-side="creative"] .track__pill { background: var(--games-fill); }
 .track__pill { transition: transform .22s cubic-bezier(.65, 0, .35, 1), background-color .22s; }
 /* Hero copy written for one side only */
 body[data-track="creative"] [data-track-only]:not([data-track-only="creative"]),

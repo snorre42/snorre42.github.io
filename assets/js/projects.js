@@ -104,7 +104,7 @@ window.CATEGORIES = [
   "Dev projects",
   "Physical products",
   "Simulation",         /* engineering side only: its own projects, and others filed here with alsoAs */
-  "Mini web games",     /* small playable things, built for the browser */
+  "Browser games",      /* small playable things, built for the browser */
   "Comedy",
   "Music"
 ];
@@ -121,7 +121,7 @@ window.SIDES = [
   { id: "engineering", label: "Engineering, CAD & simulation",
     categories: ["Physical products", "Simulation"] },
   { id: "creative",    label: "Games, tech art & music", default: true,
-    categories: ["Game dev", "Technical art", "Dev projects", "Mini web games", "Comedy", "Music"] }
+    categories: ["Game dev", "Technical art", "Dev projects", "Browser games", "Comedy", "Music"] }
 ];
 
 window.PROJECTS = [
@@ -1004,7 +1004,7 @@ window.PROJECTS = [
   {
     slug: "cubois-escape",
     title: "Cuboi's Escape",
-    category: "Mini web games",
+    category: "Browser games",
     year: "2025",
     tagline: "Sling Cuboi the cube through ten levels. A physics minigame in vanilla JavaScript, no libraries.",
     summary:
@@ -1135,9 +1135,11 @@ window.PROJECTS = [
     },
     thumb: "assets/img/projects/superdiver/thumb.webp",
     cover: {
-      src: "assets/img/projects/superdiver/cover-render.webp",
-      width: 1680, height: 908, ground: "#c2c5ce", ink: "#14151a",
-      alt: "A render of the black Superdiver scooter standing upright on a pale background: domed body with the logo, lattice platforms folded out, a foot strap and the controller display on one side, and the perforated propeller guard",
+      src: "assets/img/projects/superdiver/cover-black.webp",
+      width: 2194,
+      height: 1186,
+      ink: "#ffffff",
+      alt: "A render of the glossy black Superdiver scooter on a black background: domed body with the SuperDiver logo and red clips, footplates with straps folded out on both sides, the controller display on the right and the perforated propeller guard below",
       title: [
         { logo: "assets/img/projects/superdiver/cover-symbol.webp", alt: "", width: 480, height: 586, symbol: true },
         { logo: "assets/img/projects/superdiver/cover-wordmark.webp", alt: "Superdiver", width: 1200, height: 180, tint: true },
@@ -1986,6 +1988,76 @@ window.PROJECTS = [
     demo: null,
     video: null
   },
+  {
+    slug: "living-rocks",
+    title: "The Living Rocks",
+    category: "Technical art",
+    year: "2026",
+    tagline: "Rigged rock creatures with their own movement system, made in Blender, Substance Painter and Unreal Engine.",
+    summary: "Rock creatures with moss, lichen and glowing eyes, rigged in Blender, textured in Substance Painter and brought to life in Unreal Engine with their own movement system.",
+
+    role: "TODO",
+    contributions: [
+      "Modelling and rigging in Blender",
+      "A smart lichen material in Substance Painter",
+      "A Blueprint movement system in Unreal Engine",
+      "Procedural rock and glowing-eye materials in Unreal"
+    ],
+    platform: "Real-time character",
+    teamSize: "TODO",
+    length: "TODO",
+    engine: "Unreal Engine",
+    tools: ["Blender", "Substance 3D Painter", "Blueprints"],
+
+    links: [
+      { label: "On ArtStation", url: "https://www.artstation.com/artwork/Jweb4n" }
+    ],
+
+    hero: {
+      type: "image",
+      src: "assets/img/projects/living-rocks/hero.webp",
+      poster: "assets/img/projects/living-rocks/hero.webp",
+      alt: "A rock creature with moss on its head and big blue eyes, standing on a forest path"
+    },
+    thumb: "assets/img/projects/living-rocks/thumb.webp",
+
+    breakdown: [
+      {
+        heading: "Materials",
+        body: [
+          "The base material comes from Substance Painter, where a smart lichen material does the moss and lichen. In Unreal, a procedural rock material, with instances such as the one on the left rock in the first picture, and a separate glowing-eyes material finish the look."
+        ]
+      },
+      {
+        heading: "Movement",
+        body: [
+          "The creatures move with a movement system built in Blueprints in Unreal Engine, with a debug view to check it as they walk."
+        ]
+      }
+    ],
+
+    gallery: [
+      { group: "Creatures", src: "assets/img/projects/living-rocks/gallery-01-rock-creature.webp", caption: "Rock creature", alt: "A rock creature with moss on its head and big blue eyes, standing on a forest path" },
+      { group: "Creatures", video: "assets/video/living-rocks/creatures.mp4", caption: "Walking around", poster: "assets/video/living-rocks/creatures-poster.webp", alt: "Clip: the rock creature walking and looking around on a forest path" },
+      { group: "Creatures", src: "assets/img/projects/living-rocks/gallery-02-pair.webp", caption: "Eye colour variants", alt: "Two rock creatures side by side, one with green and one with blue eyes", fit: "contain" },
+      { group: "Creatures", src: "assets/img/projects/living-rocks/gallery-03-green-eyes.webp", caption: "Green eyes", alt: "A rock creature with glowing green eyes in dappled forest light" },
+      { group: "Creatures", src: "assets/img/projects/living-rocks/gallery-04-two-creatures.webp", caption: "Small and large", alt: "A small and a large rock creature in a forest with purple trees" },
+      { group: "Creatures", src: "assets/img/projects/living-rocks/gallery-05-red-eyes.webp", caption: "Red eyes", alt: "A rock creature with red eyes, and a blue one behind it" },
+      { group: "Rig and movement", video: "assets/video/living-rocks/rigging.mp4", caption: "Rig in motion", poster: "assets/video/living-rocks/rigging-poster.webp", alt: "Clip: the rig moving in Blender" },
+      { group: "Rig and movement", src: "assets/img/projects/living-rocks/gallery-14-rig-weights.webp", caption: "Rig and weight painting", alt: "The creature's armature in Blender, a central body bone with smaller bones for the moss and the horns, one horn showing its weight paint" },
+      { group: "Rig and movement", src: "assets/img/projects/living-rocks/gallery-06-movement-debug.webp", caption: "Movement debug", alt: "Movement debug: a small rock creature walking along a forest path" },
+      { group: "Rig and movement", src: "assets/img/projects/living-rocks/gallery-10-movement-blueprint.webp", caption: "Movement Blueprint", alt: "The Blueprint for the movement system in Unreal", fit: "contain" },
+      { group: "Materials", video: "assets/video/living-rocks/lichen-material.mp4", caption: "Smart lichen material", poster: "assets/video/living-rocks/lichen-material-poster.webp", alt: "Clip: painting the smart lichen material in Substance Painter" },
+      { group: "Materials", video: "assets/video/living-rocks/edges.mp4", caption: "Edge wear", poster: "assets/video/living-rocks/edges-poster.webp", alt: "Clip titled “Edges”: the textured creature in Substance Painter" },
+      { group: "Materials", src: "assets/img/projects/living-rocks/gallery-09-wireframe.webp", caption: "Wireframe", alt: "The creature's mesh in wireframe" },
+      { group: "Materials", src: "assets/img/projects/living-rocks/gallery-11-eyes-material.webp", caption: "Glowing eyes material", alt: "The glowing eyes material in Unreal", fit: "contain" },
+      { group: "Materials", src: "assets/img/projects/living-rocks/gallery-12-rock-material.webp", caption: "Procedural rock material", alt: "The procedural rock material in Unreal", fit: "contain" },
+      { group: "Materials", src: "assets/img/projects/living-rocks/gallery-13-rock-instance.webp", caption: "Rock material instance", alt: "An instance of the procedural rock material with its parameters", fit: "contain" }
+    ],
+
+    demo: null,
+    video: null
+  },
 
   {
     slug: "oasis-temple",
@@ -2163,76 +2235,6 @@ window.PROJECTS = [
     video: null
   },
 
-  {
-    slug: "living-rocks",
-    title: "The Living Rocks",
-    category: "Technical art",
-    year: "2026",
-    tagline: "Rigged rock creatures with their own movement system, made in Blender, Substance Painter and Unreal Engine.",
-    summary: "Rock creatures with moss, lichen and glowing eyes, rigged in Blender, textured in Substance Painter and brought to life in Unreal Engine with their own movement system.",
-
-    role: "TODO",
-    contributions: [
-      "Modelling and rigging in Blender",
-      "A smart lichen material in Substance Painter",
-      "A Blueprint movement system in Unreal Engine",
-      "Procedural rock and glowing-eye materials in Unreal"
-    ],
-    platform: "Real-time character",
-    teamSize: "TODO",
-    length: "TODO",
-    engine: "Unreal Engine",
-    tools: ["Blender", "Substance 3D Painter", "Blueprints"],
-
-    links: [
-      { label: "On ArtStation", url: "https://www.artstation.com/artwork/Jweb4n" }
-    ],
-
-    hero: {
-      type: "image",
-      src: "assets/img/projects/living-rocks/hero.webp",
-      poster: "assets/img/projects/living-rocks/hero.webp",
-      alt: "A rock creature with moss on its head and big blue eyes, standing on a forest path"
-    },
-    thumb: "assets/img/projects/living-rocks/thumb.webp",
-
-    breakdown: [
-      {
-        heading: "Materials",
-        body: [
-          "The base material comes from Substance Painter, where a smart lichen material does the moss and lichen. In Unreal, a procedural rock material, with instances such as the one on the left rock in the first picture, and a separate glowing-eyes material finish the look."
-        ]
-      },
-      {
-        heading: "Movement",
-        body: [
-          "The creatures move with a movement system built in Blueprints in Unreal Engine, with a debug view to check it as they walk."
-        ]
-      }
-    ],
-
-    gallery: [
-      { group: "Creatures", src: "assets/img/projects/living-rocks/gallery-01-rock-creature.webp", caption: "Rock creature", alt: "A rock creature with moss on its head and big blue eyes, standing on a forest path" },
-      { group: "Creatures", video: "assets/video/living-rocks/creatures.mp4", caption: "Walking around", poster: "assets/video/living-rocks/creatures-poster.webp", alt: "Clip: the rock creature walking and looking around on a forest path" },
-      { group: "Creatures", src: "assets/img/projects/living-rocks/gallery-02-pair.webp", caption: "Eye colour variants", alt: "Two rock creatures side by side, one with green and one with blue eyes", fit: "contain" },
-      { group: "Creatures", src: "assets/img/projects/living-rocks/gallery-03-green-eyes.webp", caption: "Green eyes", alt: "A rock creature with glowing green eyes in dappled forest light" },
-      { group: "Creatures", src: "assets/img/projects/living-rocks/gallery-04-two-creatures.webp", caption: "Small and large", alt: "A small and a large rock creature in a forest with purple trees" },
-      { group: "Creatures", src: "assets/img/projects/living-rocks/gallery-05-red-eyes.webp", caption: "Red eyes", alt: "A rock creature with red eyes, and a blue one behind it" },
-      { group: "Rig and movement", video: "assets/video/living-rocks/rigging.mp4", caption: "Rig in motion", poster: "assets/video/living-rocks/rigging-poster.webp", alt: "Clip: the rig moving in Blender" },
-      { group: "Rig and movement", src: "assets/img/projects/living-rocks/gallery-14-rig-weights.webp", caption: "Rig and weight painting", alt: "The creature's armature in Blender, a central body bone with smaller bones for the moss and the horns, one horn showing its weight paint" },
-      { group: "Rig and movement", src: "assets/img/projects/living-rocks/gallery-06-movement-debug.webp", caption: "Movement debug", alt: "Movement debug: a small rock creature walking along a forest path" },
-      { group: "Rig and movement", src: "assets/img/projects/living-rocks/gallery-10-movement-blueprint.webp", caption: "Movement Blueprint", alt: "The Blueprint for the movement system in Unreal", fit: "contain" },
-      { group: "Materials", video: "assets/video/living-rocks/lichen-material.mp4", caption: "Smart lichen material", poster: "assets/video/living-rocks/lichen-material-poster.webp", alt: "Clip: painting the smart lichen material in Substance Painter" },
-      { group: "Materials", video: "assets/video/living-rocks/edges.mp4", caption: "Edge wear", poster: "assets/video/living-rocks/edges-poster.webp", alt: "Clip titled “Edges”: the textured creature in Substance Painter" },
-      { group: "Materials", src: "assets/img/projects/living-rocks/gallery-09-wireframe.webp", caption: "Wireframe", alt: "The creature's mesh in wireframe" },
-      { group: "Materials", src: "assets/img/projects/living-rocks/gallery-11-eyes-material.webp", caption: "Glowing eyes material", alt: "The glowing eyes material in Unreal", fit: "contain" },
-      { group: "Materials", src: "assets/img/projects/living-rocks/gallery-12-rock-material.webp", caption: "Procedural rock material", alt: "The procedural rock material in Unreal", fit: "contain" },
-      { group: "Materials", src: "assets/img/projects/living-rocks/gallery-13-rock-instance.webp", caption: "Rock material instance", alt: "An instance of the procedural rock material with its parameters", fit: "contain" }
-    ],
-
-    demo: null,
-    video: null
-  },
 
   {
     slug: "mocap-gnome",
@@ -2573,12 +2575,12 @@ window.PROJECTS = [
    readable by search engines and by anyone with JavaScript disabled.
    --------------------------------------------------------------------------- */
 window.SITE = {
-  name: "Snorre WL",
+  name: "Snorre Wiken Langfeldt",
   role: "Technical Artist & Real-Time 3D Developer",
   location: "Oslo, Norway",
 
   /* One line above the contact links at the end of the home page. */
-  contactLine: "Working on something in real time? Let\u2019s talk.",
+  contactLine: "",   /* a line above the contact links; leave empty for none */
 
   /* Optional: shown under that line once set, e.g. "Available for contract
      work from January 2027". Leave as TODO and visitors will not see it. */

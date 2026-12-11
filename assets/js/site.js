@@ -388,7 +388,7 @@
       '<div class="aside-grid">' +
         '<h2 class="t-label">Contact</h2>' +
         "<div>" +
-          '<p class="t-h2 contact__line">' + esc(SITE.contactLine || "Working on something in real time? Let\u2019s talk.") + "</p>" +
+          (SITE.contactLine ? '<p class="t-h2 contact__line">' + esc(SITE.contactLine) + "</p>" : "") +
           avail +
           '<ul class="contact__links">' + linkList() + "</ul>" +
         "</div>" +
@@ -447,14 +447,18 @@
             '<span class="entry__year">' + (keep(p.year) ? val(p.year) : "") + "</span>" +
           "</div>" +
 
-          '<div class="entry__media"' + (reduceMotion ? "" : ' data-wipe=""') + ">" +
-            '<img src="' + esc(url(p.thumb)) + '" alt="" loading="lazy" decoding="async">' +
-          "</div>" +
+          /* A project with a title card shows the card; the card carries its title and line. */
+          (p.cover
+            ? '<div class="entry__cover">' + coverHtml(p, { tag: "h3", lazy: true }) + "</div>"
+            : '<div class="entry__media"' + (reduceMotion ? "" : ' data-wipe=""') + ">" +
+                '<img src="' + esc(url(p.thumb)) + '" alt="" loading="lazy" decoding="async">' +
+              "</div>") +
 
           '<div class="entry__body">' +
             "<div>" +
-              '<h3 class="entry__title">' + esc(p.title) + "</h3>" +
-              (plain(p.tagline) ? '<p class="t-lead entry__tagline">' + esc(plain(p.tagline)) + "</p>" : "") +
+              (p.cover ? "" :
+                '<h3 class="entry__title">' + esc(p.title) + "</h3>" +
+                (plain(p.tagline) ? '<p class="t-lead entry__tagline">' + esc(plain(p.tagline)) + "</p>" : "")) +
               (plain(p.summary) ? '<p class="t-body entry__summary">' + esc(plain(p.summary)) + "</p>" : "") +
               '<span class="entry__cta">View project ' +
                 '<span class="entry__arrow" aria-hidden="true">→</span></span>' +
@@ -1436,17 +1440,20 @@
     return '<img class="' + (t.symbol ? "cover__symbol" : "cover__logo") + '"' + (t.size ? ' style="width:' + t.size + 'em"' : "") +
       ' src="' + esc(url(t.logo)) + '" alt="' + esc(t.alt) + '" width="' + t.width + '" height="' + t.height + '" decoding="async">';
   }
-  function coverHtml(p) {
+  /* o: { tag, lazy } — the home list shows the same card under an h3, loaded lazily. */
+  function coverHtml(p, o) {
     var c = p.cover;
+    o = o || {};
+    var tag = o.tag || "h1";
     var n = PROJECTS.filter(function (q) { return q.category === p.category; }).indexOf(p) + 1;
     return (
       '<div class="cover' + (c.beside ? " cover--beside" : "") + (c.serif ? " cover--serif" : "") + (c.shade ? " cover--shade" : "") + '" style="--ink:' + esc(c.ink) + '">' +
         (c.marks ? coverMarks(COVER_MARKS[c.marks]) : "") +   /* leave marks out for a card without silhouettes */
         '<span class="cover__num" aria-hidden="true">' + (n < 10 ? "0" : "") + n + "/</span>" +
         '<div class="cover__pic' + (c.strip ? " cover__pic--strip" : "") + '"' + (c.ground ? ' style="background:' + esc(c.ground) + '"' : "") + ">" +
-          '<img src="' + esc(url(c.src)) + '" alt="' + esc(plain(c.alt)) + '" width="' + c.width + '" height="' + c.height + '" fetchpriority="high" decoding="async">' +
+          '<img src="' + esc(url(c.src)) + '" alt="' + esc(plain(c.alt)) + '" width="' + c.width + '" height="' + c.height + '" ' + (o.lazy ? 'loading="lazy"' : 'fetchpriority="high"') + ' decoding="async">' +
         "</div>" +
-        '<h1 class="cover__title">' + c.title.map(coverTitleLine).join(" ") + "</h1>" +
+        "<" + tag + ' class="cover__title">' + c.title.map(coverTitleLine).join(" ") + "</" + tag + ">" +
         '<p class="cover__line">' + esc(plain(c.line)) + "</p>" +
       "</div>"
     );
